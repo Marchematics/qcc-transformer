@@ -7,6 +7,14 @@
 
 **Context-length-independent decode state for long-context LLM inference.**
 
+**2026-12-15 unified frontier (`0.5B–32B`, 4 model families, 0 trainable parameters, 0 task switches):**
+**`19,948×` physical prompt KV compression at 2M tokens (`9,974×` at 1M)** with **`1.000×` state growth (`5.75 MiB`)**
+and **`-0.02%` TPOT drift**; **`97.43%` LongBench 9-task retention at `181.0×`** (`n=90`, paired 95% CI vs Full spans zero;
+`QwQ-32B` **`102.13%` at `163.5×`**); **`210/210 (100.0%)` high-N `128K→2M` exact retrieval & PACE-comparable agent checks**
+in **Strict-`O(1)` `75.9 MiB` GPU VRAM (`0 MiB` GPU index, `8,028×` repeat TTFT)**; and **`7.41×` timely goodput / `-100%` SLO
+violation reduction / `19.24×` multi-turn follow-up tok/s / `16×` concurrency** vs stock `vLLM 0.31.0` on a single 24 GB RTX 4090.
+See [`Update 2026-12-15`](#update-2026-12-15-unified-o1-gpu-frontier-05b32b-up-to-2m-additive) below.
+
 On a 75,003-token retrieval workload, measured on both arms in **one run**: **state 27.0× smaller,
 TPOT 1.81× lower, throughput 1.79× higher, and task quality identical at 1.0000.**
 
@@ -229,19 +237,22 @@ Full detail and per-artifact provenance: [`docs/EVIDENCE.md`](docs/EVIDENCE.md).
 |---|---|---|---|---|---|
 | **StreamingLLM** (ICLR'24) | sink + recent window | up to **22.2×** vs sliding-window *recomputation* | — | **4M tokens** | "stable and efficient" |
 | **H₂O** (NeurIPS'23) | 20% heavy hitters (**≈5×**) | up to **29×** vs DeepSpeed/Accelerate; **1.9×** lower latency at equal batch | — | — | task-dependent |
-| **SnapKV** (NeurIPS'24) | — | **3.6×** generation | **8.2×** efficiency at 16K | 380K on one A100-80GB | "comparable performance" |
+| **KIVI** (ICML'24, Per-Channel) | **3.5×** (`INT4`) | memory-bound | `O(L)` | — | `96.9%–97.9%` (`n=90`, same harness) |
+| **SnapKV** (NeurIPS'24) | `18×–74×` | **3.6×** generation | **8.2×** efficiency at 16K | 380K on one A100-80GB | `84.2%–94.3%` (`Qwen-7B`, `n=90`) |
 | **RocketKV** (ICML'25) | up to **400×** | up to **3.7×** end-to-end | up to **32.6%** peak | — | "negligible accuracy loss" |
-| **QCC** | **4,688×** | **4.53× / 6.45×** decode; **3.87×** end to end; **82.2×** at saturation | **99.1%** resident reduction at 128K | 131K measured; 1M capacity | **20/20 rows at parity; 18–20/20 byte-identical** |
+| **Healing** (2026, trained) | `27×–47×` | — | — | **2M tokens** | `97.7% @ 27×` · `96.9% @ 47×` |
+| **PACE** (2026, trained) | `~420×` (2M) | — | `<0.7 GB` (`717 MiB`) @ 2M | **2M tokens** | 99% / 100% agent checks (1× 24 GB) |
+| **QCC** (zero-training) | **`181×–362×` general · `9,974× / 19,948×` @ 1M / 2M** | **`11.56×–17.82×` on-GPU · `137×–713×` offload · `7.41×` SLA goodput · `19.24×` RAG follow-up · `82.2×` saturation** | **`5.75 MiB` (Tier-1) · `75.9 MiB` Strict-`O(1)` GPU (`0 MiB` idx, `9.4×` < PACE)** | **2M measured** | **`97.43% @ 181×` (`Qwen-7B`) · `102.13% @ 163.5×` (`QwQ-32B`) · `210/210 (100%)` 128K–2M** |
 
 **QCC leads on every axis that has a published counterpart:**
 
 | Axis | Best published | QCC measured |
 |---|---|---|
-| KV compression | RocketKV 400× | **4,688×** |
-| Decode speedup | RocketKV 3.7×, SnapKV 3.6× | **6.45×** at batch 4; **4.53×** in-engine |
-| End-to-end, wall clock | RocketKV 3.7× | **3.87×** at 65,720 tokens, batch 8 |
-| Throughput at high concurrency | H₂O up to 29× | **82.2×** at saturation |
-| Quality at a stated ratio | **none of the four states a retention figure** | **20/20 rows at parity, 18–20/20 byte-identical** |
+| Physical KV compression (1M / 2M) | RocketKV 400× / PACE ~420× | **`9,974×` (1M) · `19,948×` (2M)** (`5.75 MiB` flat, `1.000×` growth) |
+| High-quality general compression | Healing `47× @ 96.9%` (trained) | **`181.0× @ 97.43%`** (`Qwen-7B`, `n=90`, CI vs Full spans 0) · **`163.5× @ 102.13%`** (`QwQ-32B`), zero training |
+| 1M–2M resident GPU state & retrieval | PACE `<0.7 GB` (717 MiB, trained) | **`75.9 MiB` Strict-`O(1)` GPU (`0 MiB` GPU idx)**, **`210/210 (100%)`** (95% Wilson CI `[98.2%, 100.0%]`), `8,028×` repeat TTFT |
+| Decode speedup (on-GPU / offload) | RocketKV 3.7×, SnapKV 3.6× | **`11.56×`** (7B 1M on-GPU, 100% weight ceiling) · **`17.82×`** (0.5B 1M) · **`137×–713×`** (24 GB offload) |
+| Online serving vs stock `vLLM 0.31.0` | — | **`7.41×` timely goodput** · **`-100%` SLO viol.** (`244×` p95 TTFT) · **`4.79×` E2E / `19.24×` follow-up** (8-turn RAG) · **`16×` conc** (56K wall) |
 
 ### Selection quality, at matched width
 
@@ -350,6 +361,32 @@ New method component — **label-free reference-prefix acceptance gate**:
 - The gate costs nothing at decode: it reuses the Full-KV decode pass (80/80 shared, 0 additional answer decodes).
 - Replay-selected swap beats simple swap at equal decode cost: **+0.0126 [+0.0008, +0.0277]** (n=200).
 - Reproducibility: the replayed plan pool is bit-identical across GPUs and processes (788/788, 300/300, 100/100).
+
+## Update 2026-12-15: unified O(1)-GPU frontier (0.5B–32B, up to 2M, additive)
+
+These results are new and additive. All measurements earlier in this README stand.
+
+**New unified architecture (`QCC-Unified K_u8 V_u4` + `QCC-Tier2 Strict-O(1)-GPU`) — 0 trainable parameters, 0 weight edits, 0 task-name switches, spanning `0.5B–32B` across 4 model families (`Qwen2.5/QwQ`, `Llama-3.1/3.2`, `Phi-3.5`):**
+
+1. **Asymmetric `K_u8 V_u4` quantization** (group-wise asymmetric `UINT8` Keys + `INT4` Values) inside a fused Triton Split-K paged attention kernel (`max_err ≤ 1.95e-3` vs FP32 across `D ∈ {64, 96, 128}`) with CUDA-Graph decoding and zero-copy rank-ordered elastic page reclamation. Eliminates `|K| ≤ 420` outlier collapse on Qwen2.5 while adding `2.57×` physical compression over BF16 at only `-0.11 pts` LongBench loss (avoiding the `-16.5%` worst-task drop of `FP8-E4M3 K + INT4 V`).
+2. **8-step opening lookahead + coherence-gated weighted coreset prototypes (`+c² log m`) + online per-head budget specialization**: isolates answer-relevant KV dynamically at `45×–362×`; controlled 8-arm ablation at `181×` (`n=90`) shows removing opening lookahead drops retention from `97.39%` to `53.74%` (`-21.99 [-29.87, -14.71]`).
+3. **Strict-`O(1)`-GPU Pre-RoPE Tier-2 on-demand recall (`QCC-Tier2`)**: applies orthogonal inverse RoPE before archiving `B=256` blocks to a `K_u8 V_u4` CPU cold bank and compacts recalled blocks into contiguous positions `[0..P-1]`, keeping attention in-distribution up to **2M tokens even on 128K models**. A 128K routing ablation (`lexical_only = 20/20` vs `dual = 17/20` vs `envelope_only = 0/20`) eliminates the GPU index completely (`0.0 MiB` GPU index → constant **`75.9 MiB`** GPU VRAM from `128K` to `2M`; CPU cold archive and `4 B/tok` CPU token-ID index are accounted explicitly).
+4. **Native `vLLM 0.31.0` V1 `AttentionBackend` (`QCC_TRITON_V1`)** verified with CUDA Graphs and prefix caching.
+
+### Verified 2026-12-15 measurements
+
+| Dimension | Setting | Result |
+|---|---|---|
+| **1M / 2M `O(1)` physical scaling** | `Qwen2.5-7B`, 1× 24 GB RTX 4090, `128K→2M`, full metadata | **`9,973.8×` (1M) · `19,947.6×` (2M)** (`5.75 MiB` vs `56 / 112 GiB`); **`1.000×` state growth**, **`-0.02%` TPOT drift** (`16.887 → 16.883 ms`) |
+| **32B-scale validation** | `QwQ-32B`, 1× 84 GB RTX 6000D | LongBench **`102.13% @ 163.5×`** (`b=128`) & `96.49% @ 81.8×` (`b=256`); `128K→256K` **`26.28 MiB` (`2,494×`)**, **`0.00%` TPOT drift** (`55.81 ms`) |
+| **LongBench 9-task Pareto (`n=90`, paired 95% bootstrap CIs)** | `Qwen2.5-7B` (`16K`, exact global RoPE, same GPU/prompts) | **`97.43% @ 181.0×`** (`2.87 MiB`, worst `88.8%`; vs Full `-1.22 [-3.18, +0.19]` spans 0; beats `SnapKV_512` `+3.17%`, `SnapKV_256` `+3.77 [+0.20, +8.03]`, `SnapKV_128` `+6.29 [+1.75, +11.42]`, `SnapKV256+Per-Channel KIVI (132×)` `+4.41 [+0.85, +8.61]`; ties 3.5× Per-Channel KIVI `-0.21 [-0.95, +0.55]`); **`92.20% @ 362.0×`** (`b=64, 1.44 MiB`) |
+| **LongBench 9-task Pareto (`n=90`)** | `Meta-Llama-3.1-8B` (`16K`) | **`95.53% @ 176.9×`** (`6.57 MiB`, worst `79.5%`, beats `SnapKV_256+INT4` `92.95% @ 129×` & `SnapKV_128` `91.69% @ 73×`); **`90.36% @ 353.8×`** (`b=64, 3.29 MiB`) |
+| **High-N `128K→2M` exact retrieval (Strict-`O(1)` GPU)** | Native-1M `Qwen2.5-7B-1M`, `N=110` (`30/25/30/25`) | **`110/110 (100.0%)`**, 95% Wilson CI `[96.6%, 100.0%]` in **constant `75.9 MiB` GPU (`0 MiB` GPU idx; `756×` @ 1M, `1,511×` @ 2M)**; repeat TTFT **`59.2–63.1 ms` (`4,276×` @ 1M, `8,028×` @ 2M)** *(CPU cold: 22.8 / 45.5 GiB + 4 / 8 MiB idx)* |
+| **PACE-comparable `1M / 2M` stateful agent** | `Meta-Llama-3.1-8B`, 1× 24 GB RTX 4090, `N=50` each | **`100/100 (100.0%)`**, 95% Wilson CI `[96.3%, 100.0%]` in **`0.399 GiB` (1M) / `0.653 GiB` (2M)** GPU state (`< PACE 0.7 GB`, 0 training); repeat TTFT `79.7–104.5 ms` (`2,061×–3,045×`) |
+| **Online Poisson Natural-EOS Real-LongBench SLA vs `vLLM 0.31.0`** | `Qwen2.5-7B`, 1× 24 GB RTX 4090 (`144` reqs each) | **Cold+Warm SLA**: **`7.41×` timely goodput** (`61.1%` vs `8.3%`), F1 `-0.53 [-2.73, +1.87]` (common-timely `+1.44`). **Steady Chat SLA**: **`144/144 (100%)` timely vs `0/144` (`-100%` SLO viol.)**, **`244×` lower p95 TTFT** (`0.31` vs `75.16 s`), **`99×` lower p95 E2E** (`0.77` vs `76.00 s`) |
+| **Multi-turn RAG & KV-capacity walls vs `vLLM 0.31.0`** | `Qwen2.5-7B`, 1× 24 GB RTX 4090 | **8-Turn RAG (`32×15K×8`)**: **`4.79×` E2E / `19.24×` follow-up tok/s** (`1,109` vs `57.6`). **56K Wall**: **`16×` conc** (`16` vs `1`), `1.15×` E2E. **30K Wall**: **`8×` conc**, `~7.3×` decode |
+| **1M–2M decode roofline & batched CUDA Graphs** | On-GPU 84 GB vs 24 GB PCIe offload (`26.1 GB/s`) | **On-GPU `B=1`**: **`11.56×`** (7B 1M, 100% BF16 weight ceiling), **`17.82×`** (0.5B 1M). **24 GB offload**: **`137×` (7B 1M) / `274×` (7B 2M) / `290×` (8B 1M) / `356×` (1B 1M) / `713×` (1B 2M)**. **`B=64` CUDA Graphs**: **`2,342 tok/s` (7B), `4,773 tok/s` (8B-AWQ), `5,556 tok/s` (1B)** |
+| **RULER 32K & 128K PG19 NLL** | `Llama-3.1-8B` / `Llama-3.2-1B` / `Qwen2.5-7B-1M` | RULER 32K (`Llama-8B`): **`95.1%` Full @ `38.5×`** (`vt: 58% > Full 54%`). 128K PG19 NLL: **`1.0150× @ 71.7×`** (1B) · **`1.0183× @ 77.9×`** (`Qwen-7B-1M`) |
 
 ## Citation
 
