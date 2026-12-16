@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="docs/assets/qcc.svg" alt="QCC-Transformer" width="448">
+  <img src="docs/assets/qcc.svg" alt="QCC-Transformer" width="290">
 </h1>
 
 <p align="center"><strong>Training-free KV cache compression for long-context inference.</strong></p>
