@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 296" width="1000" height="296" role="img" aria-labelledby="title">
+<title id="title">Two-hop retrieval replaces a low-priority block while generation is in progress</title>
+<style>
+text{font:18px Arial,Helvetica,sans-serif;fill:#203957}
+.heading{font-weight:bold;font-size:22px}
+.num{font-size:24px;font-weight:bold;fill:#006c74}
+.small{font-size:16px;fill:#4b627d}
+</style>
+<rect width="1000" height="296" rx="18" fill="#f4f8fd"/>
+<text class="heading" x="30" y="36">Who supplied the replacement part in ticket 42?</text>
+<text x="30" y="69">1   Read the ticket</text>
+<text x="530" y="69">2   Follow the part number</text>
+<path d="M458 134H519m-12-12 12 12-12 12" fill="none" stroke="#2777d6" stroke-width="4"/>
+<g transform="translate(30 84)">
+<rect width="426" height="100" rx="12" stroke="#bccfe3" fill="white"/>
+<rect x="10" y="10" width="197" height="80" rx="8" fill="#deecff"/>
+<rect x="217" y="10" width="199" height="80" rx="8" fill="#e9eef4"/>
+<g text-anchor="middle">
+<text x="108" y="38" class="small">Ticket 42</text>
+<text x="108" y="65" class="heading">Part P-17</text>
+<text x="317" y="38" class="small">Low priority</text>
+<text x="317" y="65" class="heading">Old ticket</text>
+</g>
+<text x="0" y="132">The model writes “P-17”.</text>
+</g>
+<g transform="translate(530 84)">
+<rect width="426" height="100" rx="12" stroke="#bccfe3" fill="white"/>
+<rect x="10" y="10" width="197" height="80" rx="8" fill="#deecff"/>
+<rect x="217" y="10" width="199" height="80" rx="8" fill="#c8f3e7"/>
+<g text-anchor="middle">
+<text x="108" y="38" class="small">Ticket 42</text>
+<text x="108" y="65" class="heading">Part P-17</text>
+<text x="317" y="38" class="small">Order for P-17</text>
+<text x="317" y="65" class="heading">Supplier: Atlas</text>
+</g>
+<text x="0" y="132">Replay the prefix, then generate “Atlas”.</text>
+</g>
+<path d="M260 228v29h660v-68m-8 9 8-9 8 9" fill="none" stroke="#008578" stroke-width="2" stroke-dasharray="5 3"/>
+<rect x="318" y="237" width="455" height="40" rx="20" fill="#d2f4eb"/>
+<text x="545" y="263" text-anchor="middle">Host archive: look up P-17 and fetch its order</text>
+</svg>

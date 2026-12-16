@@ -26,16 +26,20 @@ It selects evidence per attention head, packs it into GPU pages and can recall
 other pages from host memory when the question changes. It works with
 pretrained models from 0.5B to 32B across Qwen, QwQ, Llama and Phi.
 
+![GPU prompt memory, task wins, paired decode and simulated goodput](docs/assets/overview.svg)
+
 ## <img src="docs/assets/chart.svg" width="22" alt=""/> Performance highlights
 
 | Dimension | Best result | Workload and comparison |
 |---|---|---|
 | [Prompt compression](#prompt-memory) | **19,948×** at 2M · **9,974×** at 1M | 112 GiB dense KV → 5.75 MiB on GPU. This timing configuration failed retrieval. |
+| [No host KV archive](#document-retrieval) | **6,138×** at 2M · **18.68 MiB** GPU KV | Question supplied before ingestion, single-fact probe (1/1). |
 | [Compression with retrieval](#prompt-memory) | **4,688×** smaller KV payload · **20/20** correct | Llama-3.1-8B, 75K tokens, 64 positions per head, INT4. |
 | [LongBench · 32B](#quality-controls) | **102.13%** of Full at **163.5×** | QwQ-32B, 27 examples. The larger 180-example run retained 88.29% at 77.7×. |
 | [LongBench quality](#answer-quality) | **99.68%** of Full at **65.7×** · **97.07%** at **599×** | Llama-3.1-8B and Qwen2.5-7B respectively, nine tasks, 1,620 test examples each. |
 | [Long-document retrieval](#document-retrieval) | **110/110** exact answers · **100/100** agent checks | Qwen and Llama, 128K–2M tokens. See the separate memory figures below. |
 | [Repeat queries](#document-retrieval) | **8,028×** faster first token | 63.1 ms after indexing a 2M-token document vs processing it again. |
+| [On-GPU decode at 1M](#decode-and-attention) | **17.82×** on 0.5B · **11.56×** on 7B | Batch 1, dense KV built by repeating a 32K prefix. |
 | [Decode latency](#decode-and-attention) | **5.51×** faster at 512K | 85.65 → 15.55 ms/token on the same document, Qwen2.5-7B-1M. |
 | [Batched throughput](#runtime-comparisons) | **5,556 tokens/s** on 1B · **4,773** on 8B-AWQ · **2,342** on 7B | CUDA Graph decode, batch 64. |
 | [Attention](#decode-and-attention) | **33.14×** faster · **624.2×** fewer estimated KV bytes read | 28 layers, 32K tokens, batch 8, RTX 4090. |
@@ -94,9 +98,20 @@ answer may finish before QCC needs to keep any prompt pages.
 3. **Pack pages.** The quantized path stores 8-bit keys and 4-bit values.
    A fused Triton kernel reads packed pages directly. The runtime reclaims
    pages as requests finish.
-4. **Reuse a document.** For questions that arrive after ingestion, QCC
-   stores blocks in host memory and brings relevant blocks back to the GPU.
-   A new question can retrieve different evidence from the same archive.
+4. **Choose when to retrieve.** When the question arrives first, QCC
+   selects blocks as it reads and uses no host KV archive. For reusable
+   documents, it stores blocks on the host and fetches them on demand.
+5. **Follow new references during generation.** A repair ticket may name
+   a part but omit its supplier. When the model writes the part number,
+   QCC looks up the purchase order and replaces a lower-ranked block.
+   It remaps rotary positions, replays the answer prefix and resumes
+   generation within the same GPU page limit.
+
+![A generated part number leads QCC to replace an old ticket with the matching order](docs/assets/recall.svg)
+
+The [two-hop search](benchmarks/qcc_o1_unified_engine.py) recovered **9/12**
+reverse-order links at 2M tokens, where the second record occurs earlier
+in the document than the first.
 
 For a prompt of length **L** and a retained limit of **B** slots per head,
 each decode step reads at most **B** prompt positions. Prefill still processes
@@ -131,7 +146,24 @@ have their own compression figures.
 [Per-model details](#quality-controls) include both sample sizes, RULER,
 PG19, equal-memory comparisons and ablations.
 
+### Reasoning models at 128 slots
+
+QCC improves the lowest task retention by **10.57 percentage points**
+on DeepSeek-R1 and **8.90 points** on QwQ. Both runs use 180 test
+examples. Each cell compares Delayed-8 → QCC as a percentage of Full.
+
+| Model | Mean retention | Lowest task retention |
+|---|---:|---:|
+| [DeepSeek-R1 Llama-8B](results/p1_zerotune_deepseek_r1_llama8b.json) | 95.34% → **95.54%** | 48.54% → **59.11%** |
+| [QwQ-32B](results/p1_qwq32b_lb450.json) | 77.49% → **82.37%** (+4.88 points) | 37.84% → **46.74%** |
+
 ### QCC vs SnapKV
+
+**QCC scored higher in all 18 model–task comparisons** on Qwen-7B and
+Llama-8B. Each model answered 180 questions per task. The largest gains
+came on Qasper: **+9.24** and **+10.69** points respectively. The lowest
+task retention rose from 78.41% to **91.28%** on Qwen and from 72.13%
+to **90.92%** on Llama.
 
 At 256 slots with 8-bit keys and 4-bit values, QCC uses the first eight
 output tokens to select evidence. SnapKV selects at the prompt boundary.
@@ -151,9 +183,24 @@ The [13-way comparison](results/p01_arms_qwen7b_k8v4.json) tests adaptive
 selection on 405 Qwen2.5-7B examples. QCC chooses 64 or 256 slots and scores
 **46.79** against Full's 47.68. Paired differences: **+3.55** vs SnapKV
 (95% CI 1.96–5.21), **+2.14** vs DeferKV (0.96–3.34), and **+0.22** vs
-Delayed-8 (−0.10–0.56).
+Delayed-8 (−0.10–0.56). Lowest task retention rose from 55.29% with
+SnapKV to **90.37%** with adaptive selection (+35.08 percentage points).
+
+A more aggressive policy reached **1,139.2×** all-request compression
+at **95.42%** retention. It scored 45.49 vs 43.24 for SnapKV at 189.9×.
+This comparison uses a 128-slot SnapKV baseline.
 
 ## <img src="docs/assets/search.svg" width="22" alt=""/> Document retrieval
+
+### Question supplied before ingestion
+
+At 2M tokens, [Route 1](results/p02_o1_32mib_matrix.json) used **0 GiB of
+host KV**. It recovered one fact in one query at **18.68 MiB** of GPU
+prompt KV (6,138× vs 112 GiB), and all three facts in a second query at
+**30.54 MiB**. It missed both two-hop probes. Route 2 keeps a host archive
+so the model can follow references discovered while writing.
+
+### Repeated queries over an archive
 
 **210/210 checks passed** across two workloads (pooled 95% Wilson interval:
 98.2%–100%). The first measures exact retrieval. The second asks an agent
@@ -191,7 +238,29 @@ compound questions and 6/15 semantic paraphrases.
 | [32K attention · batch 8](results/p1_hw_efficiency_correctness.json) | **0.499 ms** vs 16.54 across 28 layers | **33.14×** kernel speedup; estimated KV reads **624.2×** lower |
 | [Batched decoding](results/qcc_gap2.json) | **792 tokens/s** during decode | 16 × 57,344-token prompts, 512 output tokens; **18.64 tokens/s** including prefill |
 
-The 512K run times steady generation on an RTX 6000D. The 32K kernel benchmark isolates
+### Paired 512K document run
+
+The [full-cache and archive paths](results/b1_real_1m_full_control.json)
+processed the same 524,288-token document on an RTX 6000D. QCC used
+11.38 GiB of host KV. Query latency starts after ingestion.
+
+| Metric | Full BF16 | QCC | Difference |
+|---|---:|---:|---:|
+| Prefill or archive construction | 917.30 s | 126.78 s | **7.24× faster** |
+| Peak GPU allocation | 55.40 GiB | 19.02 GiB | **65.7% lower** |
+| Query to first token | 1,492.75 ms | 173.64 ms | **8.60× faster** |
+| Time per output token | 85.652 ms | 15.551 ms | **5.51× faster** |
+| Single facts | 0/10 | **9/10** | +9 |
+| Multi-fact items | 5/15 | **10/15** | +5 |
+| Two-hop questions | 0/6 | **2/6** | +2 |
+| Semantic paraphrases | 0/5 | **2/5** | +2 |
+
+Both systems correctly abstained on **15/15** unanswerable questions,
+five each at 128K, 256K and 512K.
+
+### Attention efficiency
+
+The 32K kernel benchmark isolates
 attention and measures page packing separately. At batch 1, attention took
 0.488 ms vs 2.458 ms (**5.04×**). QCC ran through batch 128 on a 24 GB card.
 
@@ -200,6 +269,13 @@ The [page-pool audit](results/p1_hw_efficiency_correctness.json) recorded
 ragged batching. Maximum mean absolute error against FP32 was **0.000113**
 during reuse. At batch 8, the hardware model estimates **158 vs 442 J per
 1,000 tokens** using sampled power and 16.5 ms for other operations.
+
+At batch 128, QCC reads an estimated **367.5 MiB** of KV per step vs
+224 GiB for dense attention. Dense KV alone needs 28 GiB at batch 16,
+so the harness skips dense batches of 16 and above on the 24 GB card.
+QCC at batch 128 uses an estimated **19.3 J per 1,000 tokens**, **95.6%**
+below Full at batch 8 (441.9 J). This comparison includes the benefit
+of batching more requests.
 
 ## <img src="docs/assets/server.svg" width="22" alt=""/> Online serving
 
@@ -214,16 +290,62 @@ first-token and completion deadlines.
 | Eight-turn retrieval | **1,109 vs 57.6 tokens/s** after turn one | 19.24× follow-up throughput, 4.79× end-to-end speedup. |
 | Concurrent prompts | **16 vs 1** at 56K | 1.15× end-to-end speedup. At 30K: 8× concurrency and about 7.3× decode speed. |
 
-### Reuse and capacity estimates
+### Live page reclamation
+
+Returning pages when readers enter the queue raised timely throughput
+by **73% on Qwen-7B** (0.193 → 0.334 answers/s) and **29% on Qwen-3B**
+(0.639 → 0.822). The control released pages only when an answer needed
+room to grow. Each model received 192 summary requests across eight traces.
+On 7B, p95 queue wait fell from 8.47 to 5.07 seconds.
+
+With 1,024 entries per head on Qwen-3B, QCC delivered **2.25×** the timely
+rate of LAQ++ and **2.02×** that of SnapKV in a 640 MiB pool. Both baselines
+used 3,072 entries. In a 1 GiB pool QCC delivered **3.53×** the rate of Full.
+
+A separate BF16 check chose 64 or 512 entries per answer. Against the
+smallest delayed cache meeting the same score targets (99% of Full on
+average, 97% on every task), continuing answers used **53.8% less prompt
+memory** on 3B (27.00 → 12.48 MiB) and **44.8% less** on 7B (28.00 →
+15.47 MiB). Total time rose by 2.4% and 2.3%, respectively.
+
+### Document reuse
+
+Both runs used at most **30.54 MiB** of GPU prompt KV. On [16K documents](results/c3_multiturn_32_16k.json),
+accuracy was **99.22%** across turns 1–16 and 100% at turns 1, 2, 4, 8
+and 16. On [32K documents](results/c3_multiturn_32_32k.json), accuracy
+was **100%** on paraphrases, 37.5% on references to previous turns and
+85.42% across all 192 turns.
 
 | Workload | QCC result | Comparison |
 |---|---|---|
 | [32-turn document reuse](results/c3_multiturn_32_32k.json) | **15.11 s** per session including ingestion | **10.05×** vs extrapolating Full's first-turn cost across 32 turns |
+
+### Simulated serving under memory pressure
+
+| Workload | QCC result | Comparison |
+|---|---|---|
 | [Serving simulation](results/p03_serving_native_verify.json) | **6.26×** timely requests/s (95% CI 5.31–7.38) | Llama-3.1-8B summarization, 46 MiB pool, vs Delayed-8 with 8-bit keys and 4-bit values |
 
 The [trace study](benchmarks/README.md#serving-and-hardware) uses measured
 GPU costs and 20 traces per workload. Summarization goodput increased
-**6.26×** on 8B, **4.74×** on 7B and **3.74×** on 3B.
+**6.26×** on 8B, **4.74×** on 7B and **3.74×** on 3B. Compared with
+Delayed-8, p95 first-token latency fell **69–84%** and p95 completion
+time fell **48–66%**. Each cell shows Delayed-8 → QCC.
+
+| Model and pool | p95 first token | p95 completion | On time |
+|---|---:|---:|---:|
+| Qwen-3B · 24 MiB | 8.301 → 1.363 s | 10.975 → 5.710 s | 34.1% → **98.6%** |
+| Qwen-7B · 24 MiB | 17.908 → 5.495 s | 20.284 → 8.670 s | 15.9% → **53.6%** |
+| Llama-8B · 46 MiB | 35.468 → 9.308 s | 38.037 → 12.882 s | 7.9% → **27.8%** |
+
+At these pool sizes the BF16 baselines delivered no summaries on time on
+7B or 8B. Scoring late answers as zero, Llama-8B earned **3.29×** the
+Delayed-8 score (3.52 vs 1.07).
+
+The smallest tested pools delivering at least 95% of summaries on time
+were **24 MiB on 3B** and **48 MiB on 7B**. Both save 50% vs Delayed-8
+and 99.2% vs Full. Savings vs a 512-slot BF16 cache were 90.6% and 87.5%,
+respectively. QCC did not reach 95% on 8B in the tested pools.
 
 ## <img src="docs/assets/table.svg" width="22" alt=""/> Benchmark details
 
@@ -302,9 +424,12 @@ positions to recalled blocks. This lets a 128K model query a 2M-token archive.
 
 | Dimension | Setting | Result |
 |---|---|---|
-| **1M–2M decode roofline & batched CUDA Graphs** | On-GPU 84 GB vs 24 GB PCIe offload (`26.1 GB/s`) | **On-GPU `B=1`**: **`11.56×`** (7B 1M, 100% BF16 weight ceiling), **`17.82×`** (0.5B 1M). **24 GB offload**: **`137×` (7B 1M) / `274×` (7B 2M) / `290×` (8B 1M) / `356×` (1B 1M) / `713×` (1B 2M)**. **`B=64` CUDA Graphs**: **`2,342 tok/s` (7B), `4,773 tok/s` (8B-AWQ), `5,556 tok/s` (1B)** |
+| **1M–2M decode roofline & batched CUDA Graphs** | On-GPU vs 24 GB PCIe offload (`26.1 GB/s`) | **On-GPU `B=1`**: **`11.56×`** (7B 1M, 100% BF16 weight ceiling), **`17.82×`** (0.5B 1M). **24 GB offload**: **`137×` (7B 1M) / `274×` (7B 2M) / `290×` (8B 1M) / `356×` (1B 1M) / `713×` (1B 2M)**. **`B=64` CUDA Graphs**: **`2,342 tok/s` (7B), `4,773 tok/s` (8B-AWQ), `5,556 tok/s` (1B)** |
 
-The on-GPU and PCIe ratios above are bandwidth projections. The batch-64
+The 1M on-GPU comparisons measured decode with a repeated 32K prefix.
+Qwen-7B ran on an RTX 6000D (154.90 → 13.40 ms/token, **11.56×**).
+Qwen-0.5B ran on an RTX 4090 (46.21 → 2.59 ms/token, **17.82×**).
+Only the 24 GB offload ratios use a PCIe bandwidth projection. The batch-64
 rates are measured CUDA Graph throughput. The following FP8 estimates use
 checkpoint configurations recorded on October 20, 2026. Capacity ratios
 compare prompt lengths with retained slots. Decode ratios use a bandwidth
@@ -378,8 +503,8 @@ for the direct comparisons above.
 | **KIVI** (ICML'24, Per-Channel) | **3.5×** (`INT4`) | memory-bound | `O(L)` | — | `96.9%–97.9%` (`n=90`, same harness) |
 | **SnapKV** (NeurIPS'24) | `18×–74×` | **3.6×** generation | **8.2×** efficiency at 16K | 380K on one A100-80GB | `84.2%–94.3%` (`Qwen-7B`, `n=90`) |
 | **RocketKV** (ICML'25) | up to **400×** | up to **3.7×** end-to-end | up to **32.6%** peak | — | "negligible accuracy loss" |
-| **Healing** (2026, trained) | `27×–47×` | — | — | **2M tokens** | `97.7% @ 27×` · `96.9% @ 47×` |
-| **PACE** (2026, trained) | `~420×` (2M) | — | `<0.7 GB` (`717 MiB`) @ 2M | **2M tokens** | 99% / 100% agent checks (1× 24 GB) |
+| [**Healing**](https://arxiv.org/abs/2612.15818) (offline-trained cache projections) | `27×–47×` | — | — | **2M tokens** | `97.7% @ 27×` · `96.9% @ 47×` |
+| [**PACE**](https://arxiv.org/abs/2611.10240) (planner-guided retention and position remapping) | `~420×` (2M) | — | `<0.7 GB` @ 2M | **2M tokens** | 99% / 100% coding checks (1× 24 GB) |
 
 </details>
 

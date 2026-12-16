@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 424" width="1000" height="424" role="img" aria-labelledby="title">
+<title id="title">QCC benchmark overview: memory, quality, decode and simulated serving</title>
+<style>
+text{font:18px Arial,Helvetica,sans-serif;fill:#203957}
+.heading{font-weight:bold;font-size:22px}
+.num{font-size:24px;font-weight:bold;fill:#006c74}
+.small{font-size:16px;fill:#4b627d}
+</style>
+<rect width="1000" height="424" rx="18" fill="#f4f8fd"/>
+<g transform="translate(12 12)">
+<rect width="482" height="194" rx="12" fill="white" stroke="#dce6f1"/>
+<text x="18" y="35" class="heading">GPU prompt KV</text>
+<text x="464" y="35" text-anchor="end" class="num">31.62 MiB peak</text>
+<text x="18" y="75">128K</text>
+<rect x="123" y="61" width="248" height="16" rx="5" fill="#ebf1f8"/>
+<rect x="123" y="61" width="248.00" height="16" rx="5" fill="#2878d6"/>
+<text x="462" y="75" text-anchor="end">31.62 MiB</text>
+<text x="18" y="109">512K</text>
+<rect x="123" y="95" width="248" height="16" rx="5" fill="#ebf1f8"/>
+<rect x="123" y="95" width="248.00" height="16" rx="5" fill="#2878d6"/>
+<text x="462" y="109" text-anchor="end">31.62 MiB</text>
+<text x="18" y="143">2M</text>
+<rect x="123" y="129" width="248" height="16" rx="5" fill="#ebf1f8"/>
+<rect x="123" y="129" width="248.00" height="16" rx="5" fill="#2878d6"/>
+<text x="462" y="143" text-anchor="end">31.62 MiB</text>
+<text x="18" y="177" class="small">Qwen-7B-1M  ·  Host KV grows from 2.84 to 45.5 GiB</text></g>
+<g transform="translate(506 12)">
+<rect width="482" height="194" rx="12" fill="white" stroke="#dce6f1"/>
+<text x="18" y="35" class="heading">LongBench task wins</text>
+<text x="464" y="35" text-anchor="end" class="num">18 of 18</text>
+<text x="18" y="86">Qwen-7B</text>
+<rect x="123" y="72" width="248" height="16" rx="5" fill="#ebf1f8"/>
+<rect x="123" y="72" width="248.00" height="16" rx="5" fill="#00988b"/>
+<text x="462" y="86" text-anchor="end">9/9</text>
+<text x="18" y="133">Llama-8B</text>
+<rect x="123" y="119" width="248" height="16" rx="5" fill="#ebf1f8"/>
+<rect x="123" y="119" width="248.00" height="16" rx="5" fill="#00988b"/>
+<text x="462" y="133" text-anchor="end">9/9</text>
+<text x="18" y="177" class="small">Against SnapKV  ·  256 slots  ·  1,620 tests per model</text></g>
+<g transform="translate(12 218)">
+<rect width="482" height="194" rx="12" fill="white" stroke="#dce6f1"/>
+<text x="18" y="35" class="heading">Decode at 512K</text>
+<text x="464" y="35" text-anchor="end" class="num">5.51× faster</text>
+<text x="18" y="86">Full BF16</text>
+<rect x="123" y="72" width="248" height="16" rx="5" fill="#ebf1f8"/>
+<rect x="123" y="72" width="248.00" height="16" rx="5" fill="#8ca2bb"/>
+<text x="462" y="86" text-anchor="end">85.65 ms</text>
+<text x="18" y="133">QCC</text>
+<rect x="123" y="119" width="248" height="16" rx="5" fill="#ebf1f8"/>
+<rect x="123" y="119" width="45.03" height="16" rx="5" fill="#00988b"/>
+<text x="462" y="133" text-anchor="end">15.55 ms</text>
+<text x="18" y="177" class="small">Milliseconds per token  ·  Qwen-7B-1M  ·  RTX 6000D</text></g>
+<g transform="translate(506 218)">
+<rect width="482" height="194" rx="12" fill="white" stroke="#dce6f1"/>
+<text x="18" y="35" class="heading">Timely summaries</text>
+<text x="464" y="35" text-anchor="end" class="num">Up to 6.26×</text>
+<text x="18" y="75">Qwen-3B</text>
+<rect x="123" y="61" width="248" height="16" rx="5" fill="#ebf1f8"/>
+<rect x="123" y="61" width="148.17" height="16" rx="5" fill="#2878d6"/>
+<text x="462" y="75" text-anchor="end">3.74×</text>
+<text x="18" y="109">Qwen-7B</text>
+<rect x="123" y="95" width="248" height="16" rx="5" fill="#ebf1f8"/>
+<rect x="123" y="95" width="187.78" height="16" rx="5" fill="#2878d6"/>
+<text x="462" y="109" text-anchor="end">4.74×</text>
+<text x="18" y="143">Llama-8B</text>
+<rect x="123" y="129" width="248" height="16" rx="5" fill="#ebf1f8"/>
+<rect x="123" y="129" width="248.00" height="16" rx="5" fill="#2878d6"/>
+<text x="462" y="143" text-anchor="end">6.26×</text>
+<text x="18" y="177" class="small">Simulated goodput vs Delayed-8  ·  20 traces</text></g>
+
+</svg>
