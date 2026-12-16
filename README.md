@@ -30,8 +30,6 @@ pretrained models from 0.5B to 32B across Qwen, QwQ, Llama and Phi.
 
 [Benchmark protocols](benchmarks/README.md) · [Result files](results/)
 
-![LongBench retention against prompt compression for Qwen-7B and Llama-8B](docs/assets/longbench.png)
-
 ### Shared evaluations
 
 | Dimension | Reference | Baseline | QCC |
