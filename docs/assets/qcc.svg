@@ -1,27 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 112" width="560" height="112" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 112" width="600" height="112" role="img" aria-labelledby="title">
   <title id="title">QCC Transformer</title>
-  <defs>
-    <linearGradient id="pages" x2="1" y2="1">
-      <stop stop-color="#11bba1"/>
-      <stop offset=".52" stop-color="#1684ee"/>
-      <stop offset="1" stop-color="#7758ef"/>
-    </linearGradient>
-    <style>
-      .ink { fill: #12223d }
-      @media (prefers-color-scheme: dark) { .ink { fill: #ecf3ff } }
-    </style>
-  </defs>
-  <g fill="url(#pages)" fill-rule="evenodd">
-    <path d="M6 39Q6 9 36 9H68Q98 9 98 39V67Q98 97 68 97H36Q6 97 6 67ZM23 39V67Q23 80 36 80H68Q81 80 81 67V39Q81 26 68 26H36Q23 26 23 39Z"/>
-    <path d="M53 64H77L110 101H86Z"/>
+  <style>
+    .wordmark { fill: #101929 }
+    @media (prefers-color-scheme: dark) { .wordmark { fill: #f5f8ff } }
+  </style>
+  <g transform="translate(2 4)">
+    <path fill="#2154df" d="M2 49Q2 27 21 14V84Q2 71 2 49Z"/>
+    <path fill="#237af5" d="M26 11Q35 6 45 5V26Q26 31 26 49T45 72V93Q35 92 26 87Z"/>
+    <path fill="#10acd3" d="M50 5Q61 5 70 10V38Q62 26 50 26ZM50 72Q62 72 70 60V88Q61 93 50 93Z"/>
+    <path fill="#0cc5ad" d="M75 13Q95 27 95 49T75 85Z"/>
+    <path fill="#2154df" d="M46 58H69L101 100H78Z"/>
   </g>
-  <g fill="#1684ee">
-    <rect x="32" y="35" width="40" height="8" rx="3"/>
-    <rect x="32" y="49" width="30" height="8" rx="3"/>
-    <rect x="32" y="63" width="16" height="8" rx="3"/>
-  </g>
-  <g class="ink" font-family="Arial, Helvetica, sans-serif">
-    <text x="128" y="78" font-size="64" font-weight="bold" letter-spacing="-3">QCC</text>
-    <text x="287" y="76" font-size="48" letter-spacing="-1.8">Transformer</text>
+  <g class="wordmark">
+    <path fill-rule="evenodd" d="M159 24a32 32 0 1 0 0 64 32 32 0 1 0 0-64M159 37a19 19 0 1 0 0 38 19 19 0 1 0 0-38"/>
+    <path d="M157 61h16l21 28h-16Z"/>
+    <path id="c" d="M257 40a32 32 0 1 0 0 32l-12-6a19 19 0 1 1 0-20Z"/>
+    <path d="M322 40a32 32 0 1 0 0 32l-12-6a19 19 0 1 1 0-20Z"/>
+    <text x="337" y="72" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="bold" letter-spacing="-1.5">Transformer</text>
   </g>
 </svg>

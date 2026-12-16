@@ -1,41 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 296" width="1000" height="296" role="img" aria-labelledby="title">
-<title id="title">Two-hop retrieval replaces a low-priority block while generation is in progress</title>
-<style>
-text{font:18px Arial,Helvetica,sans-serif;fill:#203957}
-.heading{font-weight:bold;font-size:22px}
-.num{font-size:24px;font-weight:bold;fill:#006c74}
-.small{font-size:16px;fill:#4b627d}
-</style>
-<rect width="1000" height="296" rx="18" fill="#f4f8fd"/>
-<text class="heading" x="30" y="36">Who supplied the replacement part in ticket 42?</text>
-<text x="30" y="69">1   Read the ticket</text>
-<text x="530" y="69">2   Follow the part number</text>
-<path d="M458 134H519m-12-12 12 12-12 12" fill="none" stroke="#2777d6" stroke-width="4"/>
-<g transform="translate(30 84)">
-<rect width="426" height="100" rx="12" stroke="#bccfe3" fill="white"/>
-<rect x="10" y="10" width="197" height="80" rx="8" fill="#deecff"/>
-<rect x="217" y="10" width="199" height="80" rx="8" fill="#e9eef4"/>
-<g text-anchor="middle">
-<text x="108" y="38" class="small">Ticket 42</text>
-<text x="108" y="65" class="heading">Part P-17</text>
-<text x="317" y="38" class="small">Low priority</text>
-<text x="317" y="65" class="heading">Old ticket</text>
-</g>
-<text x="0" y="132">The model writes “P-17”.</text>
-</g>
-<g transform="translate(530 84)">
-<rect width="426" height="100" rx="12" stroke="#bccfe3" fill="white"/>
-<rect x="10" y="10" width="197" height="80" rx="8" fill="#deecff"/>
-<rect x="217" y="10" width="199" height="80" rx="8" fill="#c8f3e7"/>
-<g text-anchor="middle">
-<text x="108" y="38" class="small">Ticket 42</text>
-<text x="108" y="65" class="heading">Part P-17</text>
-<text x="317" y="38" class="small">Order for P-17</text>
-<text x="317" y="65" class="heading">Supplier: Atlas</text>
-</g>
-<text x="0" y="132">Replay the prefix, then generate “Atlas”.</text>
-</g>
-<path d="M260 228v29h660v-68m-8 9 8-9 8 9" fill="none" stroke="#008578" stroke-width="2" stroke-dasharray="5 3"/>
-<rect x="318" y="237" width="455" height="40" rx="20" fill="#d2f4eb"/>
-<text x="545" y="263" text-anchor="middle">Host archive: look up P-17 and fetch its order</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 296" width="960" height="296" role="img" aria-labelledby="title desc">
+  <title id="title">Two-hop retrieval during generation</title>
+  <desc id="desc">Ticket 42 mentions P-17. QCC fetches the order from the host archive, replaces an old ticket on the GPU and answers Atlas.</desc>
+  <style>
+    text { font: 18px Arial, Helvetica, sans-serif; text-anchor: middle }
+    .label { font-weight: bold }
+    .lane { font-size: 15px; font-weight: bold; letter-spacing: 2px }
+  </style>
+  <rect width="960" height="296" fill="white"/>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+      <path d="M0 0L6 3 0 6Z" fill="black"/>
+    </marker>
+  </defs>
+  <text x="480" y="32" class="label">Who supplied the part in ticket 42?</text>
+  <g fill="none" stroke="black" stroke-width="1.5">
+    <path d="M20 172H940" stroke-dasharray="5 6"/>
+    <rect x="96" y="58" width="182" height="88" rx="5"/>
+    <rect x="323" y="58" width="170" height="88" rx="5"/>
+    <rect x="538" y="58" width="182" height="88" rx="5"/>
+    <rect x="765" y="58" width="174" height="88" rx="5"/>
+    <path d="M96 102H278M538 102H720"/>
+    <rect x="323" y="205" width="397" height="64" rx="5"/>
+    <g marker-end="url(#arrow)">
+      <path d="M278 102H320"/>
+      <path d="M408 146V202"/>
+      <path d="M629 205V149"/>
+      <path d="M720 102H762"/>
+    </g>
+  </g>
+  <text x="53" y="107" class="lane">GPU</text>
+  <text x="53" y="242" class="lane">HOST</text>
+  <text x="187" y="86" class="label">Ticket 42</text>
+  <text x="187" y="130">Old ticket</text>
+  <text x="408" y="95">Generate</text>
+  <text x="408" y="120" class="label">“P-17”</text>
+  <text x="629" y="86" class="label">Ticket 42</text>
+  <text x="629" y="130" class="label">Order for P-17</text>
+  <text x="852" y="95">Resume with</text>
+  <text x="852" y="120" class="label">“Atlas”</text>
+  <text x="521" y="231" class="label">Look up P-17 in the archive</text>
+  <text x="521" y="255">Purchase order: supplier Atlas</text>
 </svg>
