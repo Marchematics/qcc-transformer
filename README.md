@@ -28,6 +28,43 @@ pretrained models from 0.5B to 32B across Qwen, QwQ, Llama and Phi.
 
 ## <img src="docs/assets/chart.svg" width="22" alt=""/> Performance highlights
 
+[LaTeX comparison table](docs/sota_comparison.tex) · [Plot source](docs/assets/longbench.tex) · [Benchmark protocols](benchmarks/README.md) · [Result files](results/)
+
+![LongBench retention against prompt compression for Qwen-7B and Llama-8B](docs/assets/longbench.png)
+
+### Shared evaluations
+
+| Dimension | Reference | Baseline | QCC |
+|---|---|---|---|
+| LongBench | [SnapKV](https://proceedings.neurips.cc/paper_files/paper/2024/hash/28ab418242603e0f7323e54185d19bde-Abstract-Conference.html) (NeurIPS 2024) | 92.73% of Full at 91.5×, worst task 78.41% | **98.89% at 163.2×, worst task 91.28%**. Wins on 18/18 model–task pairs. |
+| Quantization | [KIVI](https://proceedings.mlr.press/v235/liu24bz.html) (ICML 2024) | INT4 control: 99.92% at 1.5× | **99.40% at 81.8× with 512 slots.** |
+| Adaptive selection | [LAQ++](https://aclanthology.org/2025.emnlp-main.1732/) (EMNLP 2025), [DeferKV](https://arxiv.org/abs/2610.06286) (arXiv 2026) | 46.45 and 44.65 points. SnapKV: 43.24 at 189.9× | **46.79 at 263×**. At 1,139×, QCC scores 45.49 and retains 95.42% of Full. |
+| 512K document | Full BF16 | 28 GiB KV, 85.65 ms/token, 0/10 facts | **21.2 MiB GPU KV plus 11.38 GiB host KV, 5.51× faster decode, 9/10 facts.** |
+| 32K attention | Dense SDPA | 16.54 ms for 28 layers at batch 8 | **0.499 ms (33.14× faster), 624.2× fewer estimated KV bytes read.** |
+| Serving simulation | Delayed-8 | 8B: 0.078 timely requests/s, 35.47 s p95 first token | **0.488 requests/s and 9.31 s**. Across 3B–8B: 3.74–6.26× timely throughput. |
+| Live serving | [vLLM](https://doi.org/10.1145/3600006.3613165) (SOSP 2023) | Version 0.31.0: one 56K request, 57.6 follow-up tokens/s in chat | **16 concurrent 56K requests, 19.24× follow-up throughput and 7.41× timely goodput in separate workloads.** |
+
+The first two rows use Qwen-7B on 1,620 tests. The adaptive study uses 405.
+Methods are implementations in the [shared harness](benchmarks/bench_p01_arms_A_to_I.py).
+Compression averages retained prompt bytes across all arrivals, including early exits.
+
+### Results from separate studies
+
+Each paper uses its own models, workloads and baselines. Ratios refer to the reference in each study.
+
+| Dimension | Reference | Baseline | QCC |
+|---|---|---|---|
+| Quality | [Healing](https://arxiv.org/abs/2612.15818) and [Still](https://arxiv.org/abs/2606.07878) (arXiv 2026) | Healing: 96.9% at 47×. Still evaluates 8–200×. | **97.07% at 599× on Qwen-7B and 97.16% at 524.6× on Llama-8B.** |
+| Prompt KV | [RocketKV](https://proceedings.mlr.press/v267/behnam25a.html) (ICML 2025), [SealKV](https://arxiv.org/abs/2612.02036) (arXiv 2026) | Up to 400× with pruning, 6.6× with 2-bit storage | **19,948× at 2M in a timing run that failed retrieval**. With no host KV: 6,138× on a single fact (1/1). |
+| 2M retrieval | [PACE](https://arxiv.org/abs/2611.10240) (arXiv 2026) | Under 0.7 GB KV in agent sessions | **31.62 MiB GPU KV plus 45.5 GiB host KV on document queries: 49/50 single facts and 18/25 two-hop answers.** |
+| Evidence reuse | [ProofKV](https://arxiv.org/abs/2612.14415) (Findings of EACL 2027, accepted) | 1.16–1.84× end-to-end speedup with index reuse | **9/12 reverse links at 2M**. Across 1M and 2M, Llama-8B passes 100/100 agent checks. |
+| Page allocation | [GrowPage](https://arxiv.org/abs/2609.03494) (arXiv 2026) | Adds pages as reasoning demand grows | **Releasing pages for waiting readers raises timely throughput by 29% on 3B and 73% on 7B.** |
+| Repeated queries | [BraidKV](https://arxiv.org/abs/2612.16196) (arXiv 2026) | 1.1–5.9× faster mean first token | **63.1 ms after 2M ingestion (8,028× vs rereading)**. At 32K, 10.05× over 32 turns vs extrapolated rereads. |
+| Serving systems | [MosaicKV](https://arxiv.org/abs/2607.00760) and [Cascade](https://arxiv.org/abs/2608.06557) (arXiv 2026) | Up to 7.8× throughput and 10.4× goodput vs vLLM, respectively | **4.79× end-to-end speedup on eight-turn retrieval**. In steady chat, p95 first-token latency falls from 75.16 to 0.31 s. |
+
+<details>
+<summary>All performance highlights by workload</summary>
+
 | Dimension | Best result | Workload and comparison |
 |---|---|---|
 | [Prompt compression](#prompt-memory) | **19,948×** at 2M · **9,974×** at 1M | 112 GiB dense KV → 5.75 MiB on GPU. This timing configuration failed retrieval. |
@@ -44,6 +81,8 @@ pretrained models from 0.5B to 32B across Qwen, QwQ, Llama and Phi.
 | [Online serving](#online-serving) | **7.41×** more requests within deadline · **244×** lower p95 time to first token | Cold + warm traffic and steady chat respectively, vs stock vLLM 0.31.0. |
 | [Multi-turn generation](#online-serving) | **19.24×** follow-up throughput · **4.79×** end-to-end speedup | 32 sessions, eight turns each, 15K tokens per document. |
 | [Concurrency](#online-serving) | **16×** concurrent requests | 16 vs 1 at 56K tokens on one 24 GB RTX 4090. |
+
+</details>
 
 ## <img src="docs/assets/terminal.svg" width="22" alt=""/> Quickstart
 
@@ -170,14 +209,36 @@ output tokens to select evidence. SnapKV selects at the prompt boundary.
 The table uses the [same scoring functions](benchmarks/bench_quality_nll.py)
 for both methods. Scores are points, averaged across tasks.
 
+| Model | Method | Full score | Score | Retained | Worst task | Mean KV | Compression |
+|---|---|---:|---:|---:|---:|---:|---:|
+| [Qwen-7B](results/p1_lb1800_qwen7b.json) | SnapKV | 48.32 | 44.81 | 92.73% | 78.41% | 5.748 MiB | 91.5× |
+| Qwen-7B | **QCC** | 48.32 | **47.79** | **98.89%** | **91.28%** | **3.221 MiB** | **163.2×** |
+| [Llama-8B](results/p1_lb1800_llama8b.json) | SnapKV | 47.58 | 44.62 | 93.78% | 72.13% | 13.139 MiB | 80.3× |
+| Llama-8B | **QCC** | 47.58 | **47.24** | **99.28%** | **90.92%** | **8.043 MiB** | **131.2×** |
+
+On Qwen-7B, QCC closes **85% of the gap to Full** (3.51 → 0.53 points)
+and uses **44% fewer retained prompt bytes** per arrival. Requests that
+finish within the opening release their pages. Among continuing requests,
+both methods average 5.75 MiB. The Llama-8B score increases by 2.62 points
+and the Qwen-7B score by 2.98 points.
+
+<details>
+<summary>Additional 256-slot comparisons, including reasoning models</summary>
+
+Generation stops at EOS or the task limit, capped at 128 tokens. Longer
+reasoning traces can reach this cap before the final answer.
+
 | Model | Test examples | SnapKV | QCC | Difference |
 |---|---:|---:|---:|---:|
 | [Llama-3.2-1B](results/p1_zerotune_llama1b.json) | 270 | 25.38 | **29.04** | +3.66 |
-| [Qwen2.5-7B](results/p1_lb1800_qwen7b.json) | 1,620 | 44.81 | **47.79** | +2.98 |
-| [Llama-3.1-8B](results/p1_lb1800_llama8b.json) | 1,620 | 44.62 | **47.24** | +2.62 |
 | [DeepSeek-R1 Llama-8B](results/p1_zerotune_deepseek_r1_llama8b.json) | 180 | 18.39 | **18.44** | +0.05 |
 | [QwQ-32B](results/p1_qwq32b_lb450.json) | 180 | 6.74 | **6.90** | +0.16 |
 | [Qwen2.5-7B · Chinese VCSum](results/p1_zerotune_chinese_vcsum_7b.json) | 100 | 14.91 | **16.62** | +1.71 |
+
+
+</details>
+
+### Adaptive selection at higher compression
 
 The [13-way comparison](results/p01_arms_qwen7b_k8v4.json) tests adaptive
 selection on 405 Qwen2.5-7B examples. QCC chooses 64 or 256 slots and scores

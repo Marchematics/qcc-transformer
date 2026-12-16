@@ -1,0 +1,27 @@
+% Compile from the repository root with pdflatex. Values: results/p1_lb1800_*.json
+\documentclass[border=6pt]{standalone}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=17cm,height=6cm,xmin=0,xmax=710,ymin=92,ymax=100.5,
+xlabel={Prompt KV compression (all requests)},ylabel={LongBench retention (\%)},
+xtick={100,200,300,400,500,600,700},ytick={92,94,96,98,100},
+xticklabel={\pgfmathprintnumber{\tick}$\times$},
+axis lines=left,ymajorgrids,grid style={black!15},tick label style={font=\small},
+legend style={draw=none,at={(.98,.05)},anchor=south east,font=\small},column 2/.style={column sep=9pt},legend columns=2,
+every axis plot/.append style={thick,mark size=2pt}]
+\addplot[black,mark=*] coordinates {(81.8,99.40)(163.2,98.89)(326.3,98.20)(652.5,96.92)};
+\addlegendentry{QCC, Qwen-7B}
+\addplot[black!65,dashed,mark=square*] coordinates {(65.7,99.68)(131.2,99.28)(262.3,98.26)(524.6,97.16)};
+\addlegendentry{QCC, Llama-8B}
+\addplot[black,only marks,mark=o] coordinates {(91.5,92.73)};
+\addlegendentry{SnapKV, Qwen-7B}
+\addplot[black!65,only marks,mark=square] coordinates {(80.3,93.78)};
+\addlegendentry{SnapKV, Llama-8B}
+\addplot[only marks,mark=diamond*,mark size=3pt] coordinates {(599,97.07)};
+\node[anchor=south east,font=\small] at (axis cs:675,98.6) {Adaptive QCC, Qwen-7B: 97.07\% at $599\times$};
+\draw[->] (axis cs:578,98.6) -- (axis cs:598,97.2);
+\end{axis}
+\end{tikzpicture}
+\end{document}
