@@ -26,8 +26,6 @@ It selects evidence per attention head, packs it into GPU pages and can recall
 other pages from host memory when the question changes. It works with
 pretrained models from 0.5B to 32B across Qwen, QwQ, Llama and Phi.
 
-![GPU prompt memory, task wins, paired decode and simulated goodput](docs/assets/overview.svg)
-
 ## <img src="docs/assets/chart.svg" width="22" alt=""/> Performance highlights
 
 | Dimension | Best result | Workload and comparison |
