@@ -1,19 +1,32 @@
-# QCC-Transformer
+<h1 align="center">
+  <img src="docs/assets/qcc.svg" alt="QCC-Transformer" width="448">
+</h1>
 
-[![CI](https://github.com/Marchematics/qcc-transformer/actions/workflows/ci.yml/badge.svg)](https://github.com/Marchematics/qcc-transformer/actions/workflows/ci.yml)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](pyproject.toml)
-[![MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+<p align="center"><strong>Training-free KV cache compression for long-context inference.</strong></p>
 
-**Training-free KV cache compression for long-context inference.**
+<p align="center">
+  <a href="https://github.com/Marchematics/qcc-transformer/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Marchematics/qcc-transformer/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="pyproject.toml"><img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&amp;logoColor=white"></a>
+  <a href="qcc_transformer/"><img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-2.1%2B-EE4C2C?logo=pytorch&amp;logoColor=white"></a>
+  <a href="benchmarks/triton_coreset_attn.py"><img alt="Triton CUDA kernels" src="https://img.shields.io/badge/Triton-CUDA-518500?logo=nvidia&amp;logoColor=white"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-7254d6"></a>
+</p>
+
+<p align="center">
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="benchmarks/README.md">Benchmarks</a> ·
+  <a href="results/">Results</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
+  <a href="#citation">Citation</a>
+</p>
 
 QCC keeps the prompt keys and values a model needs for its next answer.
 It selects evidence per attention head, packs it into GPU pages and can recall
 other pages from host memory when the question changes. It works with
 pretrained models from 0.5B to 32B across Qwen, QwQ, Llama and Phi.
 
-[Quickstart](#quickstart) · [How it works](#how-it-works) · [Benchmark guide](benchmarks/README.md) · [Results](results/) · [Contributing](CONTRIBUTING.md) · [Citation](#citation)
-
-## Performance highlights
+## <img src="docs/assets/chart.svg" width="22" alt=""/> Performance highlights
 
 | Dimension | Best result | Workload and comparison |
 |---|---|---|
@@ -30,7 +43,7 @@ pretrained models from 0.5B to 32B across Qwen, QwQ, Llama and Phi.
 | [Multi-turn generation](#online-serving) | **19.24×** follow-up throughput · **4.79×** end-to-end speedup | 32 sessions, eight turns each, 15K tokens per document. |
 | [Concurrency](#online-serving) | **16×** concurrent requests | 16 vs 1 at 56K tokens on one 24 GB RTX 4090. |
 
-## Quickstart
+## <img src="docs/assets/terminal.svg" width="22" alt=""/> Quickstart
 
 Install from source on a worker with PyTorch. The Hugging Face example
 takes an existing Llama-style model and its tokenized prompt.
@@ -64,7 +77,7 @@ Use the original prompt length for subsequent position IDs. See the
 | Multiple questions over one long document | [Archive engine](benchmarks/qcc_o1_unified_engine.py) |
 | vLLM integration | [Plugin](qcc_transformer/vllm_stock.py) · [Backend](qcc_transformer/vllm_backend.py) |
 
-## How it works
+## <img src="docs/assets/layers.svg" width="22" alt=""/> How it works
 
 A **slot** stores one token's key and value for one attention head in one
 layer. QCC can vary the number of slots across requests and heads. A short
@@ -90,7 +103,7 @@ each decode step reads at most **B** prompt positions. Prefill still processes
 all **L** tokens. The prompt limit excludes generated tokens, model weights
 and temporary workspace.
 
-## Prompt memory
+## <img src="docs/assets/chip.svg" width="22" alt=""/> Prompt memory
 
 | Model and task | Prompt KV reduction | What the run measured |
 |---|---:|---|
@@ -100,7 +113,7 @@ and temporary workspace.
 | Llama-3.1-8B · native vLLM | **1,172×** | 64 positions, 8/8 LongBench retrieval answers correct. |
 | Llama-3.1-8B · 7,969–130,957 tokens | **16.4×** longer input | 640 positions kept recall at 1.0 at both endpoints. |
 
-## Answer quality
+## <img src="docs/assets/check.svg" width="22" alt=""/> Answer quality
 
 **Retention** is the ratio of QCC's mean task score to the full-cache model's
 score. For the 7B and 8B runs below, compression divides average dense prompt
@@ -140,7 +153,7 @@ selection on 405 Qwen2.5-7B examples. QCC chooses 64 or 256 slots and scores
 (95% CI 1.96–5.21), **+2.14** vs DeferKV (0.96–3.34), and **+0.22** vs
 Delayed-8 (−0.10–0.56).
 
-## Document retrieval
+## <img src="docs/assets/search.svg" width="22" alt=""/> Document retrieval
 
 **210/210 checks passed** across two workloads (pooled 95% Wilson interval:
 98.2%–100%). The first measures exact retrieval. The second asks an agent
@@ -170,7 +183,7 @@ The benchmark inserts facts into book text and asks 130 questions per length.
 Each multi-fact query has three scored items. At 2M, QCC also answers 8/10
 compound questions and 6/15 semantic paraphrases.
 
-## Decode and attention
+## <img src="docs/assets/bolt.svg" width="22" alt=""/> Decode and attention
 
 | Workload | QCC result | Comparison |
 |---|---|---|
@@ -188,7 +201,7 @@ ragged batching. Maximum mean absolute error against FP32 was **0.000113**
 during reuse. At batch 8, the hardware model estimates **158 vs 442 J per
 1,000 tokens** using sampled power and 16.5 ms for other operations.
 
-## Online serving
+## <img src="docs/assets/server.svg" width="22" alt=""/> Online serving
 
 The live serving tests compare Qwen2.5-7B against stock vLLM 0.31.0 on
 one RTX 4090. The native QCC_TRITON_V1 backend supports CUDA Graphs and prefix caching. Timely goodput counts requests per second that meet both the
@@ -212,7 +225,7 @@ The [trace study](benchmarks/README.md#serving-and-hardware) uses measured
 GPU costs and 20 traces per workload. Summarization goodput increased
 **6.26×** on 8B, **4.74×** on 7B and **3.74×** on 3B.
 
-## Benchmark details
+## <img src="docs/assets/table.svg" width="22" alt=""/> Benchmark details
 
 ### Quality controls
 
@@ -370,13 +383,13 @@ for the direct comparisons above.
 
 </details>
 
-## Documentation and contributing
+## <img src="docs/assets/book.svg" width="22" alt=""/> Documentation and contributing
 
 - [Benchmark setup and commands](benchmarks/README.md) · [Aggregate JSON](results/) · [Checksums](results/SHA256SUMS)
 - [Technical report](docs/REPORT.md) · [Evidence index](docs/EVIDENCE.md) · [Per-run artifacts](artifacts/)
 - [Contribution guide](CONTRIBUTING.md) · [Tests](tests/) · [Issues](https://github.com/Marchematics/qcc-transformer/issues)
 
-## Citation
+## <img src="docs/assets/quote.svg" width="22" alt=""/> Citation
 
 ```bibtex
 @misc{qcc_transformer,
@@ -387,4 +400,4 @@ for the direct comparisons above.
 }
 ```
 
-## License
+## <img src="docs/assets/scale.svg" width="22" alt=""/> License
