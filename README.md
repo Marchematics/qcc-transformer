@@ -28,7 +28,7 @@ pretrained models from 0.5B to 32B across Qwen, QwQ, Llama and Phi.
 
 ## <img src="docs/assets/chart.svg" width="22" alt=""/> Performance highlights
 
-[LaTeX comparison table](docs/sota_comparison.tex) · [Plot source](docs/assets/longbench.tex) · [Benchmark protocols](benchmarks/README.md) · [Result files](results/)
+[**Comparison table (PDF)**](docs/sota_comparison.pdf) · [**LongBench plot (PDF)**](docs/assets/longbench.pdf) · [Table source](docs/sota_comparison.tex) · [Plot source](docs/assets/longbench.tex) · [Benchmark protocols](benchmarks/README.md) · [Result files](results/)
 
 ![LongBench retention against prompt compression for Qwen-7B and Llama-8B](docs/assets/longbench.png)
 
