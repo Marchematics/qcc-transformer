@@ -1,0 +1,307 @@
+{
+  "model": "DeepSeek-R1-Distill-Llama-8B",
+  "gpu": "NVIDIA RTX 6000D",
+  "vram_gb": 83.0,
+  "torch_version": "2.12.1+cu130",
+  "n_dev": 0,
+  "n_test_done": 180,
+  "n_test_total": 180,
+  "early_eos_pct": 0.0,
+  "n_cont": 180,
+  "n_long64": 100,
+  "dev_frozen_taus": {
+    "tau_256x": 0.1506,
+    "tau_512x": 0.3209
+  },
+  "peak_gpu_mib": 20663.7,
+  "elapsed_s": 2496.0,
+  "arms": {
+    "Full_BF16": {
+      "macro_all_pts": 19.15,
+      "ret_all_pct": 100.0,
+      "worst_task_ret_pct": 100.0,
+      "macro_cont_pts": 19.15,
+      "ret_cont_pct": 100.0,
+      "macro_long64_pts": 14.5,
+      "ret_long64_pct": 100.0,
+      "phys_bytes_all_mib": 1058.349,
+      "phys_comp_all_x": 1.0,
+      "phys_bytes_cont_mib": 1058.349,
+      "phys_comp_cont_x": 1.0,
+      "wall_ratio_vs_full": 1.0,
+      "per_task_pts": {
+        "2wikimqa": 5.49,
+        "gov_report": 9.8,
+        "hotpotqa": 2.71,
+        "multi_news": 11.8,
+        "narrativeqa": 4.55,
+        "passage_retrieval_en": 0.0,
+        "qasper": 9.84,
+        "samsum": 36.48,
+        "triviaqa": 91.67
+      }
+    },
+    "SnapKV_256": {
+      "macro_all_pts": 18.39,
+      "ret_all_pct": 96.05,
+      "worst_task_ret_pct": 57.86,
+      "macro_cont_pts": 18.39,
+      "ret_cont_pct": 96.05,
+      "macro_long64_pts": 13.12,
+      "ret_long64_pct": 90.53,
+      "phys_bytes_all_mib": 13.142,
+      "phys_comp_all_x": 80.5,
+      "phys_bytes_cont_mib": 13.142,
+      "phys_comp_cont_x": 80.5,
+      "wall_ratio_vs_full": 0.7691,
+      "per_task_pts": {
+        "2wikimqa": 5.54,
+        "gov_report": 8.75,
+        "hotpotqa": 2.71,
+        "multi_news": 10.43,
+        "narrativeqa": 4.48,
+        "passage_retrieval_en": 0.0,
+        "qasper": 5.69,
+        "samsum": 36.26,
+        "triviaqa": 91.67
+      }
+    },
+    "Delayed8_128": {
+      "macro_all_pts": 18.26,
+      "ret_all_pct": 95.34,
+      "worst_task_ret_pct": 48.54,
+      "macro_cont_pts": 18.26,
+      "ret_cont_pct": 95.34,
+      "macro_long64_pts": 12.88,
+      "ret_long64_pct": 88.85,
+      "phys_bytes_all_mib": 6.571,
+      "phys_comp_all_x": 161.1,
+      "phys_bytes_cont_mib": 6.571,
+      "phys_comp_cont_x": 161.1,
+      "wall_ratio_vs_full": 0.7962,
+      "per_task_pts": {
+        "2wikimqa": 5.54,
+        "gov_report": 8.15,
+        "hotpotqa": 2.71,
+        "multi_news": 9.69,
+        "narrativeqa": 4.44,
+        "passage_retrieval_en": 0.0,
+        "qasper": 4.78,
+        "samsum": 37.34,
+        "triviaqa": 91.67
+      }
+    },
+    "QCC_512": {
+      "macro_all_pts": 18.71,
+      "ret_all_pct": 97.69,
+      "worst_task_ret_pct": 73.54,
+      "macro_cont_pts": 18.71,
+      "ret_cont_pct": 97.69,
+      "macro_long64_pts": 13.69,
+      "ret_long64_pct": 94.48,
+      "phys_bytes_all_mib": 26.273,
+      "phys_comp_all_x": 40.3,
+      "phys_bytes_cont_mib": 26.273,
+      "phys_comp_cont_x": 40.3,
+      "wall_ratio_vs_full": 0.9255,
+      "per_task_pts": {
+        "2wikimqa": 5.52,
+        "gov_report": 9.4,
+        "hotpotqa": 2.71,
+        "multi_news": 11.71,
+        "narrativeqa": 4.35,
+        "passage_retrieval_en": 0.0,
+        "qasper": 7.24,
+        "samsum": 35.78,
+        "triviaqa": 91.67
+      }
+    },
+    "QCC_256": {
+      "macro_all_pts": 18.44,
+      "ret_all_pct": 96.28,
+      "worst_task_ret_pct": 68.06,
+      "macro_cont_pts": 18.44,
+      "ret_cont_pct": 96.28,
+      "macro_long64_pts": 13.2,
+      "ret_long64_pct": 91.05,
+      "phys_bytes_all_mib": 13.142,
+      "phys_comp_all_x": 80.5,
+      "phys_bytes_cont_mib": 13.142,
+      "phys_comp_cont_x": 80.5,
+      "wall_ratio_vs_full": 0.8985,
+      "per_task_pts": {
+        "2wikimqa": 5.54,
+        "gov_report": 8.51,
+        "hotpotqa": 2.73,
+        "multi_news": 10.32,
+        "narrativeqa": 4.54,
+        "passage_retrieval_en": 0.0,
+        "qasper": 6.7,
+        "samsum": 35.92,
+        "triviaqa": 91.67
+      }
+    },
+    "QCC_128": {
+      "macro_all_pts": 18.29,
+      "ret_all_pct": 95.54,
+      "worst_task_ret_pct": 59.11,
+      "macro_cont_pts": 18.29,
+      "ret_cont_pct": 95.54,
+      "macro_long64_pts": 12.94,
+      "ret_long64_pct": 89.29,
+      "phys_bytes_all_mib": 6.571,
+      "phys_comp_all_x": 161.1,
+      "phys_bytes_cont_mib": 6.571,
+      "phys_comp_cont_x": 161.1,
+      "wall_ratio_vs_full": 1.0128,
+      "per_task_pts": {
+        "2wikimqa": 5.54,
+        "gov_report": 8.48,
+        "hotpotqa": 2.73,
+        "multi_news": 9.81,
+        "narrativeqa": 4.48,
+        "passage_retrieval_en": 0.0,
+        "qasper": 5.82,
+        "samsum": 36.12,
+        "triviaqa": 91.67
+      }
+    },
+    "QCC_64": {
+      "macro_all_pts": 17.78,
+      "ret_all_pct": 92.87,
+      "worst_task_ret_pct": 43.79,
+      "macro_cont_pts": 17.78,
+      "ret_cont_pct": 92.87,
+      "macro_long64_pts": 12.03,
+      "ret_long64_pct": 83.01,
+      "phys_bytes_all_mib": 3.286,
+      "phys_comp_all_x": 322.1,
+      "phys_bytes_cont_mib": 3.286,
+      "phys_comp_cont_x": 322.1,
+      "wall_ratio_vs_full": 0.9626,
+      "per_task_pts": {
+        "2wikimqa": 5.51,
+        "gov_report": 7.73,
+        "hotpotqa": 2.71,
+        "multi_news": 8.65,
+        "narrativeqa": 3.64,
+        "passage_retrieval_en": 0.0,
+        "qasper": 4.31,
+        "samsum": 35.83,
+        "triviaqa": 91.67
+      }
+    },
+    "QCC_Adapt_256x": {
+      "macro_all_pts": 17.83,
+      "ret_all_pct": 93.1,
+      "worst_task_ret_pct": 43.79,
+      "macro_cont_pts": 17.83,
+      "ret_cont_pct": 93.1,
+      "macro_long64_pts": 12.11,
+      "ret_long64_pct": 83.54,
+      "phys_bytes_all_mib": 3.323,
+      "phys_comp_all_x": 318.5,
+      "phys_bytes_cont_mib": 3.323,
+      "phys_comp_cont_x": 318.5,
+      "wall_ratio_vs_full": 0.9651,
+      "per_task_pts": {
+        "2wikimqa": 5.51,
+        "gov_report": 7.73,
+        "hotpotqa": 2.71,
+        "multi_news": 8.65,
+        "narrativeqa": 3.64,
+        "passage_retrieval_en": 0.0,
+        "qasper": 4.31,
+        "samsum": 36.22,
+        "triviaqa": 91.67
+      }
+    },
+    "QCC_Adapt_512x": {
+      "macro_all_pts": 17.78,
+      "ret_all_pct": 92.87,
+      "worst_task_ret_pct": 43.79,
+      "macro_cont_pts": 17.78,
+      "ret_cont_pct": 92.87,
+      "macro_long64_pts": 12.03,
+      "ret_long64_pct": 83.01,
+      "phys_bytes_all_mib": 3.286,
+      "phys_comp_all_x": 322.1,
+      "phys_bytes_cont_mib": 3.286,
+      "phys_comp_cont_x": 322.1,
+      "wall_ratio_vs_full": 0.9641,
+      "per_task_pts": {
+        "2wikimqa": 5.51,
+        "gov_report": 7.73,
+        "hotpotqa": 2.71,
+        "multi_news": 8.65,
+        "narrativeqa": 3.64,
+        "passage_retrieval_en": 0.0,
+        "qasper": 4.31,
+        "samsum": 35.83,
+        "triviaqa": 91.67
+      }
+    }
+  },
+  "paired_cis": {
+    "QCC_Adapt_256x_vs_Full_BF16_ALL": {
+      "diff_pts": -1.322,
+      "ci95_lo": -1.913,
+      "ci95_hi": -0.751
+    },
+    "QCC_Adapt_256x_vs_Full_BF16_CONT": {
+      "diff_pts": -1.322,
+      "ci95_lo": -1.913,
+      "ci95_hi": -0.751
+    },
+    "QCC_Adapt_256x_vs_SnapKV_256_ALL": {
+      "diff_pts": -0.565,
+      "ci95_lo": -1.224,
+      "ci95_hi": 0.076
+    },
+    "QCC_Adapt_256x_vs_SnapKV_256_CONT": {
+      "diff_pts": -0.565,
+      "ci95_lo": -1.224,
+      "ci95_hi": 0.076
+    },
+    "QCC_Adapt_256x_vs_Delayed8_128_ALL": {
+      "diff_pts": -0.43,
+      "ci95_lo": -0.856,
+      "ci95_hi": -0.011
+    },
+    "QCC_Adapt_256x_vs_Delayed8_128_CONT": {
+      "diff_pts": -0.43,
+      "ci95_lo": -0.856,
+      "ci95_hi": -0.011
+    },
+    "QCC_128_vs_Delayed8_128_ALL": {
+      "diff_pts": 0.038,
+      "ci95_lo": -0.333,
+      "ci95_hi": 0.406
+    },
+    "QCC_128_vs_Delayed8_128_CONT": {
+      "diff_pts": 0.038,
+      "ci95_lo": -0.333,
+      "ci95_hi": 0.406
+    },
+    "QCC_256_vs_SnapKV_256_ALL": {
+      "diff_pts": 0.045,
+      "ci95_lo": -0.531,
+      "ci95_hi": 0.588
+    },
+    "QCC_256_vs_SnapKV_256_CONT": {
+      "diff_pts": 0.045,
+      "ci95_lo": -0.531,
+      "ci95_hi": 0.588
+    },
+    "QCC_Adapt_512x_vs_Full_BF16_ALL": {
+      "diff_pts": -1.365,
+      "ci95_lo": -1.944,
+      "ci95_hi": -0.82
+    },
+    "QCC_Adapt_512x_vs_Full_BF16_CONT": {
+      "diff_pts": -1.365,
+      "ci95_lo": -1.944,
+      "ci95_hi": -0.82
+    }
+  }
+}

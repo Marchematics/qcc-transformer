@@ -1,0 +1,235 @@
+{
+  "model": "Qwen2.5-7B-Instruct",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "vram_gb": 23.5,
+  "torch_version": "2.14.1+cu130",
+  "n_dev": 0,
+  "n_test_done": 100,
+  "n_test_total": 100,
+  "early_eos_pct": 0.0,
+  "n_cont": 100,
+  "n_long64": 100,
+  "dev_frozen_taus": {
+    "tau_256x": 0.1506,
+    "tau_512x": 0.3209
+  },
+  "peak_gpu_mib": 17640.7,
+  "elapsed_s": 1825.5,
+  "arms": {
+    "Full_BF16": {
+      "macro_all_pts": 17.38,
+      "ret_all_pct": 100.0,
+      "worst_task_ret_pct": 100.0,
+      "macro_cont_pts": 17.38,
+      "ret_cont_pct": 100.0,
+      "macro_long64_pts": 17.38,
+      "ret_long64_pct": 100.0,
+      "phys_bytes_all_mib": 452.937,
+      "phys_comp_all_x": 1.0,
+      "phys_bytes_cont_mib": 452.937,
+      "phys_comp_cont_x": 1.0,
+      "wall_ratio_vs_full": 1.0,
+      "per_task_pts": {
+        "vcsum": 17.38
+      }
+    },
+    "SnapKV_256": {
+      "macro_all_pts": 14.91,
+      "ret_all_pct": 85.83,
+      "worst_task_ret_pct": 85.83,
+      "macro_cont_pts": 14.91,
+      "ret_cont_pct": 85.83,
+      "macro_long64_pts": 14.91,
+      "ret_long64_pct": 85.83,
+      "phys_bytes_all_mib": 5.749,
+      "phys_comp_all_x": 78.8,
+      "phys_bytes_cont_mib": 5.749,
+      "phys_comp_cont_x": 78.8,
+      "wall_ratio_vs_full": 0.8158,
+      "per_task_pts": {
+        "vcsum": 14.91
+      }
+    },
+    "Delayed8_128": {
+      "macro_all_pts": 16.3,
+      "ret_all_pct": 93.82,
+      "worst_task_ret_pct": 93.82,
+      "macro_cont_pts": 16.3,
+      "ret_cont_pct": 93.82,
+      "macro_long64_pts": 16.3,
+      "ret_long64_pct": 93.82,
+      "phys_bytes_all_mib": 2.875,
+      "phys_comp_all_x": 157.5,
+      "phys_bytes_cont_mib": 2.875,
+      "phys_comp_cont_x": 157.5,
+      "wall_ratio_vs_full": 0.8228,
+      "per_task_pts": {
+        "vcsum": 16.3
+      }
+    },
+    "QCC_512": {
+      "macro_all_pts": 16.48,
+      "ret_all_pct": 94.84,
+      "worst_task_ret_pct": 94.84,
+      "macro_cont_pts": 16.48,
+      "ret_cont_pct": 94.84,
+      "macro_long64_pts": 16.48,
+      "ret_long64_pct": 94.84,
+      "phys_bytes_all_mib": 11.498,
+      "phys_comp_all_x": 39.4,
+      "phys_bytes_cont_mib": 11.498,
+      "phys_comp_cont_x": 39.4,
+      "wall_ratio_vs_full": 0.8823,
+      "per_task_pts": {
+        "vcsum": 16.48
+      }
+    },
+    "QCC_256": {
+      "macro_all_pts": 16.62,
+      "ret_all_pct": 95.67,
+      "worst_task_ret_pct": 95.67,
+      "macro_cont_pts": 16.62,
+      "ret_cont_pct": 95.67,
+      "macro_long64_pts": 16.62,
+      "ret_long64_pct": 95.67,
+      "phys_bytes_all_mib": 5.749,
+      "phys_comp_all_x": 78.8,
+      "phys_bytes_cont_mib": 5.749,
+      "phys_comp_cont_x": 78.8,
+      "wall_ratio_vs_full": 0.8628,
+      "per_task_pts": {
+        "vcsum": 16.62
+      }
+    },
+    "QCC_128": {
+      "macro_all_pts": 16.49,
+      "ret_all_pct": 94.88,
+      "worst_task_ret_pct": 94.88,
+      "macro_cont_pts": 16.49,
+      "ret_cont_pct": 94.88,
+      "macro_long64_pts": 16.49,
+      "ret_long64_pct": 94.88,
+      "phys_bytes_all_mib": 2.875,
+      "phys_comp_all_x": 157.5,
+      "phys_bytes_cont_mib": 2.875,
+      "phys_comp_cont_x": 157.5,
+      "wall_ratio_vs_full": 0.902,
+      "per_task_pts": {
+        "vcsum": 16.49
+      }
+    },
+    "QCC_64": {
+      "macro_all_pts": 15.88,
+      "ret_all_pct": 91.37,
+      "worst_task_ret_pct": 91.37,
+      "macro_cont_pts": 15.88,
+      "ret_cont_pct": 91.37,
+      "macro_long64_pts": 15.88,
+      "ret_long64_pct": 91.37,
+      "phys_bytes_all_mib": 1.438,
+      "phys_comp_all_x": 315.0,
+      "phys_bytes_cont_mib": 1.438,
+      "phys_comp_cont_x": 315.0,
+      "wall_ratio_vs_full": 0.8818,
+      "per_task_pts": {
+        "vcsum": 15.88
+      }
+    },
+    "QCC_Adapt_256x": {
+      "macro_all_pts": 16.08,
+      "ret_all_pct": 92.53,
+      "worst_task_ret_pct": 92.53,
+      "macro_cont_pts": 16.08,
+      "ret_cont_pct": 92.53,
+      "macro_long64_pts": 16.08,
+      "ret_long64_pct": 92.53,
+      "phys_bytes_all_mib": 1.969,
+      "phys_comp_all_x": 230.0,
+      "phys_bytes_cont_mib": 1.969,
+      "phys_comp_cont_x": 230.0,
+      "wall_ratio_vs_full": 0.8868,
+      "per_task_pts": {
+        "vcsum": 16.08
+      }
+    },
+    "QCC_Adapt_512x": {
+      "macro_all_pts": 15.9,
+      "ret_all_pct": 91.49,
+      "worst_task_ret_pct": 91.49,
+      "macro_cont_pts": 15.9,
+      "ret_cont_pct": 91.49,
+      "macro_long64_pts": 15.9,
+      "ret_long64_pct": 91.49,
+      "phys_bytes_all_mib": 1.567,
+      "phys_comp_all_x": 289.0,
+      "phys_bytes_cont_mib": 1.567,
+      "phys_comp_cont_x": 289.0,
+      "wall_ratio_vs_full": 0.8848,
+      "per_task_pts": {
+        "vcsum": 15.9
+      }
+    }
+  },
+  "paired_cis": {
+    "QCC_Adapt_256x_vs_Full_BF16_ALL": {
+      "diff_pts": -1.297,
+      "ci95_lo": -1.904,
+      "ci95_hi": -0.704
+    },
+    "QCC_Adapt_256x_vs_Full_BF16_CONT": {
+      "diff_pts": -1.297,
+      "ci95_lo": -1.904,
+      "ci95_hi": -0.704
+    },
+    "QCC_Adapt_256x_vs_SnapKV_256_ALL": {
+      "diff_pts": 1.166,
+      "ci95_lo": 0.531,
+      "ci95_hi": 1.812
+    },
+    "QCC_Adapt_256x_vs_SnapKV_256_CONT": {
+      "diff_pts": 1.166,
+      "ci95_lo": 0.531,
+      "ci95_hi": 1.812
+    },
+    "QCC_Adapt_256x_vs_Delayed8_128_ALL": {
+      "diff_pts": -0.223,
+      "ci95_lo": -0.75,
+      "ci95_hi": 0.316
+    },
+    "QCC_Adapt_256x_vs_Delayed8_128_CONT": {
+      "diff_pts": -0.223,
+      "ci95_lo": -0.75,
+      "ci95_hi": 0.316
+    },
+    "QCC_128_vs_Delayed8_128_ALL": {
+      "diff_pts": 0.185,
+      "ci95_lo": -0.196,
+      "ci95_hi": 0.575
+    },
+    "QCC_128_vs_Delayed8_128_CONT": {
+      "diff_pts": 0.185,
+      "ci95_lo": -0.196,
+      "ci95_hi": 0.575
+    },
+    "QCC_256_vs_SnapKV_256_ALL": {
+      "diff_pts": 1.71,
+      "ci95_lo": 0.99,
+      "ci95_hi": 2.42
+    },
+    "QCC_256_vs_SnapKV_256_CONT": {
+      "diff_pts": 1.71,
+      "ci95_lo": 0.99,
+      "ci95_hi": 2.42
+    },
+    "QCC_Adapt_512x_vs_Full_BF16_ALL": {
+      "diff_pts": -1.478,
+      "ci95_lo": -2.051,
+      "ci95_hi": -0.924
+    },
+    "QCC_Adapt_512x_vs_Full_BF16_CONT": {
+      "diff_pts": -1.478,
+      "ci95_lo": -2.051,
+      "ci95_hi": -0.924
+    }
+  }
+}

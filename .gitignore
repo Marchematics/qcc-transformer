@@ -15,3 +15,11 @@ work/
 deliverables/
 *.tar.gz
 *.zip
+.ruff_cache/
+cache/
+data/
+models/
+runs/
+receipts/
+*.safetensors
+.env

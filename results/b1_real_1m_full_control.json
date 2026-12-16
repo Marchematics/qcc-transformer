@@ -1,0 +1,329 @@
+{
+  "model": "Qwen2.5-7B-Instruct-1M",
+  "gpu": "NVIDIA RTX 6000D",
+  "vram_gb": 83.0,
+  "note": "GENUINE real-document chunked causal Full BF16 prefill (NO 32K tiling!) paired vs QCC O(1)<=32 MiB on identical docs & queries.",
+  "by_length": {
+    "131072": {
+      "full_bf16": {
+        "length": 131072,
+        "kv_gib": 7.0,
+        "prefill_s": 67.2,
+        "query_ttft_ms": 356.33,
+        "steady_tpot_ms": 35.439,
+        "bench_steps": 32,
+        "peak_gpu_gib": 24.61,
+        "single_fact": {
+          "k": 10,
+          "n": 10,
+          "rate": 100.0,
+          "lo": 72.25,
+          "hi": 100.0
+        },
+        "multi_fact": {
+          "k": 15,
+          "n": 15,
+          "rate": 100.0,
+          "lo": 79.61,
+          "hi": 100.0
+        },
+        "multi_hop": {
+          "k": 3,
+          "n": 6,
+          "rate": 50.0,
+          "lo": 18.76,
+          "hi": 81.24
+        },
+        "semantic": {
+          "k": 5,
+          "n": 5,
+          "rate": 100.0,
+          "lo": 56.55,
+          "hi": 100.0
+        },
+        "abstention": {
+          "k": 5,
+          "n": 5,
+          "rate": 100.0,
+          "lo": 56.55,
+          "hi": 100.0
+        }
+      },
+      "qcc_o1": {
+        "length": 131072,
+        "real_gpu_kv_mib": 24.07,
+        "gpu_index_mib": 0.0,
+        "cpu_cold_gib": 2.84,
+        "ingest_s": 31.23,
+        "query_ttft_ms": 103.91,
+        "steady_tpot_ms": 29.162,
+        "peak_gpu_gib": 18.98,
+        "single_fact": {
+          "k": 10,
+          "n": 10,
+          "rate": 100.0,
+          "lo": 72.25,
+          "hi": 100.0
+        },
+        "multi_fact": {
+          "k": 13,
+          "n": 15,
+          "rate": 86.67,
+          "lo": 62.12,
+          "hi": 96.26
+        },
+        "multi_fact_2_4_8": {
+          "k2": {
+            "hits": 1,
+            "total": 2
+          },
+          "k4": {
+            "hits": 3,
+            "total": 4
+          },
+          "k8": {
+            "hits": 2,
+            "total": 8
+          }
+        },
+        "multi_hop": {
+          "k": 6,
+          "n": 6,
+          "rate": 100.0,
+          "lo": 60.97,
+          "hi": 100.0
+        },
+        "semantic": {
+          "k": 2,
+          "n": 5,
+          "rate": 40.0,
+          "lo": 11.76,
+          "hi": 76.93
+        },
+        "abstention": {
+          "k": 5,
+          "n": 5,
+          "rate": 100.0,
+          "lo": 56.55,
+          "hi": 100.0
+        },
+        "decode_speedup_vs_real_full_x": 1.22,
+        "gpu_kv_compression_vs_real_full_x": 297.7
+      }
+    },
+    "262144": {
+      "full_bf16": {
+        "length": 262144,
+        "kv_gib": 14.0,
+        "prefill_s": 241.33,
+        "query_ttft_ms": 753.42,
+        "steady_tpot_ms": 50.581,
+        "bench_steps": 32,
+        "peak_gpu_gib": 34.9,
+        "single_fact": {
+          "k": 10,
+          "n": 10,
+          "rate": 100.0,
+          "lo": 72.25,
+          "hi": 100.0
+        },
+        "multi_fact": {
+          "k": 15,
+          "n": 15,
+          "rate": 100.0,
+          "lo": 79.61,
+          "hi": 100.0
+        },
+        "multi_hop": {
+          "k": 6,
+          "n": 6,
+          "rate": 100.0,
+          "lo": 60.97,
+          "hi": 100.0
+        },
+        "semantic": {
+          "k": 4,
+          "n": 5,
+          "rate": 80.0,
+          "lo": 37.55,
+          "hi": 96.38
+        },
+        "abstention": {
+          "k": 5,
+          "n": 5,
+          "rate": 100.0,
+          "lo": 56.55,
+          "hi": 100.0
+        }
+      },
+      "qcc_o1": {
+        "length": 262144,
+        "real_gpu_kv_mib": 29.82,
+        "gpu_index_mib": 0.0,
+        "cpu_cold_gib": 5.69,
+        "ingest_s": 62.8,
+        "query_ttft_ms": 97.3,
+        "steady_tpot_ms": 15.563,
+        "peak_gpu_gib": 19.02,
+        "single_fact": {
+          "k": 9,
+          "n": 10,
+          "rate": 90.0,
+          "lo": 59.58,
+          "hi": 98.21
+        },
+        "multi_fact": {
+          "k": 13,
+          "n": 15,
+          "rate": 86.67,
+          "lo": 62.12,
+          "hi": 96.26
+        },
+        "multi_fact_2_4_8": {
+          "k2": {
+            "hits": 1,
+            "total": 2
+          },
+          "k4": {
+            "hits": 3,
+            "total": 4
+          },
+          "k8": {
+            "hits": 4,
+            "total": 8
+          }
+        },
+        "multi_hop": {
+          "k": 0,
+          "n": 6,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 39.03
+        },
+        "semantic": {
+          "k": 2,
+          "n": 5,
+          "rate": 40.0,
+          "lo": 11.76,
+          "hi": 76.93
+        },
+        "abstention": {
+          "k": 5,
+          "n": 5,
+          "rate": 100.0,
+          "lo": 56.55,
+          "hi": 100.0
+        },
+        "decode_speedup_vs_real_full_x": 3.25,
+        "gpu_kv_compression_vs_real_full_x": 480.7
+      }
+    },
+    "524288": {
+      "full_bf16": {
+        "length": 524288,
+        "kv_gib": 28.0,
+        "prefill_s": 917.3,
+        "query_ttft_ms": 1492.75,
+        "steady_tpot_ms": 85.652,
+        "bench_steps": 32,
+        "peak_gpu_gib": 55.4,
+        "single_fact": {
+          "k": 0,
+          "n": 10,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 27.75
+        },
+        "multi_fact": {
+          "k": 5,
+          "n": 15,
+          "rate": 33.33,
+          "lo": 15.18,
+          "hi": 58.29
+        },
+        "multi_hop": {
+          "k": 0,
+          "n": 6,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 39.03
+        },
+        "semantic": {
+          "k": 0,
+          "n": 5,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 43.45
+        },
+        "abstention": {
+          "k": 5,
+          "n": 5,
+          "rate": 100.0,
+          "lo": 56.55,
+          "hi": 100.0
+        }
+      },
+      "qcc_o1": {
+        "length": 524288,
+        "real_gpu_kv_mib": 21.2,
+        "gpu_index_mib": 0.0,
+        "cpu_cold_gib": 11.38,
+        "ingest_s": 126.78,
+        "query_ttft_ms": 173.64,
+        "steady_tpot_ms": 15.551,
+        "peak_gpu_gib": 19.02,
+        "single_fact": {
+          "k": 9,
+          "n": 10,
+          "rate": 90.0,
+          "lo": 59.58,
+          "hi": 98.21
+        },
+        "multi_fact": {
+          "k": 10,
+          "n": 15,
+          "rate": 66.67,
+          "lo": 41.71,
+          "hi": 84.82
+        },
+        "multi_fact_2_4_8": {
+          "k2": {
+            "hits": 0,
+            "total": 2
+          },
+          "k4": {
+            "hits": 2,
+            "total": 4
+          },
+          "k8": {
+            "hits": 2,
+            "total": 8
+          }
+        },
+        "multi_hop": {
+          "k": 2,
+          "n": 6,
+          "rate": 33.33,
+          "lo": 9.68,
+          "hi": 70.0
+        },
+        "semantic": {
+          "k": 2,
+          "n": 5,
+          "rate": 40.0,
+          "lo": 11.76,
+          "hi": 76.93
+        },
+        "abstention": {
+          "k": 5,
+          "n": 5,
+          "rate": 100.0,
+          "lo": 56.55,
+          "hi": 100.0
+        },
+        "decode_speedup_vs_real_full_x": 5.51,
+        "gpu_kv_compression_vs_real_full_x": 1352.5
+      }
+    }
+  }
+}

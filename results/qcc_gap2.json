@@ -1,0 +1,38 @@
+{
+  "qcc_multiturn_32x15kx4": {
+    "engine": "QCC-Unified-Persistent",
+    "model": "Qwen2.5-7B-Instruct",
+    "n_sessions": 32,
+    "n_turns": 4,
+    "total_turns": 128,
+    "doc_len": 15360,
+    "gen_len": 128,
+    "concurrent_sessions": 32,
+    "resident_32sess_kv_mib": 183.982421875,
+    "cold_prefill_total_s": 89.75249415799044,
+    "mean_cold_ttft_s": 2.171009038996999,
+    "mean_repeat_ttft_s": 0.49369953696926433,
+    "repeat_ttft_speedup_vs_cold_x": 4.397429765327402,
+    "repeat_phase_s": 10.643889565952122,
+    "repeat_phase_gen_tok_s": 1154.465190930493,
+    "wall_s": 103.1249017160153,
+    "e2e_gen_tok_per_s": 158.87530293234272,
+    "e2e_turns_per_s": 1.2412133041589275,
+    "peak_alloc_mib": 17510.03369140625
+  },
+  "qcc_56k_wall_16x512": {
+    "engine": "QCC-Unified-K8V4",
+    "model": "Qwen2.5-7B-Instruct",
+    "n_reqs": 16,
+    "prompt_len": 57344,
+    "gen_len": 512,
+    "concurrent_batch": 16,
+    "total_kv_mib": 91.9912109375,
+    "prefill_s": 429.23965500399936,
+    "decode_s": 10.181130456971005,
+    "wall_s": 439.4207914089784,
+    "pure_decode_tok_s": 792.0534987820131,
+    "e2e_gen_tok_s": 18.642722784538268,
+    "peak_alloc_mib": 16544.62451171875
+  }
+}

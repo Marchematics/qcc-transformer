@@ -1,8 +1,6 @@
-# Evidence index
+# Historical evidence index
 
-This page maps the headline measurements to stored artifacts. Raw measurement
-artifacts are kept unchanged. Implementation and reproduction commands are
-temporarily withheld pending publication.
+For the unified release, see the [benchmark guide](../benchmarks/README.md).
 
 Measurements are listed in two groups: the current set, and additional measurements on tasks the
 current set does not cover.
@@ -280,8 +278,3 @@ The million-token artifact establishes prefill feasibility and bounded decode
 state on the available 24 GiB GPU. It does not provide a valid 1M retrieval
 quality comparison because the Full-KV checkpoint that fits at that length does
 not reliably solve the retrieval task.
-
-## Code availability
-
-The public repository is a measurement showcase. Executable reproduction code
-and implementation-specific notes are temporarily withheld pending publication.

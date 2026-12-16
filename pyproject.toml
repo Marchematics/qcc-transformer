@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "qcc-transformer"
-version = "0.2.0"
+version = "0.3.0"
 description = "Context-length-independent decode state for long-context LLM inference"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -29,9 +29,10 @@ Documentation = "https://github.com/Marchematics/qcc-transformer/blob/main/docs/
 Issues = "https://github.com/Marchematics/qcc-transformer/issues"
 
 [project.optional-dependencies]
-dev = ["pytest>=7.4"]
-hf = ["transformers>=4.45"]
-hf-quant = ["transformers>=4.45", "bitsandbytes>=0.43"]
+dev = ["pytest>=7.4", "ruff>=0.9"]
+bench = ["transformers>=4.57", "accelerate>=1", "triton>=3; sys_platform == 'linux'"]
+hf = ["transformers>=4.57"]
+hf-quant = ["transformers>=4.57", "bitsandbytes>=0.43"]
 vllm = ["vllm>=0.11"]
 
 [project.entry-points."vllm.general_plugins"]

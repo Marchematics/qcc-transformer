@@ -1,0 +1,307 @@
+{
+  "model": "Llama-3.2-1B-Instruct",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "vram_gb": 23.5,
+  "torch_version": "2.14.1+cu130",
+  "n_dev": 0,
+  "n_test_done": 270,
+  "n_test_total": 270,
+  "early_eos_pct": 34.44,
+  "n_cont": 177,
+  "n_long64": 64,
+  "dev_frozen_taus": {
+    "tau_256x": 0.1506,
+    "tau_512x": 0.3209
+  },
+  "peak_gpu_mib": 3981.3,
+  "elapsed_s": 969.1,
+  "arms": {
+    "Full_BF16": {
+      "macro_all_pts": 30.13,
+      "ret_all_pct": 100.0,
+      "worst_task_ret_pct": 100.0,
+      "macro_cont_pts": 25.18,
+      "ret_cont_pct": 100.0,
+      "macro_long64_pts": 24.32,
+      "ret_long64_pct": 100.0,
+      "phys_bytes_all_mib": 268.316,
+      "phys_comp_all_x": 1.0,
+      "phys_bytes_cont_mib": 266.479,
+      "phys_comp_cont_x": 1.0,
+      "wall_ratio_vs_full": 1.0,
+      "per_task_pts": {
+        "2wikimqa": 35.19,
+        "gov_report": 13.95,
+        "hotpotqa": 31.28,
+        "multi_news": 14.33,
+        "narrativeqa": 19.7,
+        "passage_retrieval_en": 3.89,
+        "qasper": 22.19,
+        "samsum": 36.75,
+        "triviaqa": 93.9
+      }
+    },
+    "SnapKV_256": {
+      "macro_all_pts": 25.38,
+      "ret_all_pct": 84.24,
+      "worst_task_ret_pct": 58.57,
+      "macro_cont_pts": 20.44,
+      "ret_cont_pct": 81.17,
+      "macro_long64_pts": 15.92,
+      "ret_long64_pct": 65.47,
+      "phys_bytes_all_mib": 3.571,
+      "phys_comp_all_x": 75.1,
+      "phys_bytes_cont_mib": 3.571,
+      "phys_comp_cont_x": 75.1,
+      "wall_ratio_vs_full": 0.9109,
+      "per_task_pts": {
+        "2wikimqa": 27.78,
+        "gov_report": 10.2,
+        "hotpotqa": 21.53,
+        "multi_news": 11.78,
+        "narrativeqa": 21.59,
+        "passage_retrieval_en": 4.44,
+        "qasper": 13.0,
+        "samsum": 27.93,
+        "triviaqa": 90.17
+      }
+    },
+    "Delayed8_128": {
+      "macro_all_pts": 28.27,
+      "ret_all_pct": 93.84,
+      "worst_task_ret_pct": 67.25,
+      "macro_cont_pts": 22.58,
+      "ret_cont_pct": 89.65,
+      "macro_long64_pts": 19.67,
+      "ret_long64_pct": 80.86,
+      "phys_bytes_all_mib": 1.171,
+      "phys_comp_all_x": 229.2,
+      "phys_bytes_cont_mib": 1.786,
+      "phys_comp_cont_x": 150.3,
+      "wall_ratio_vs_full": 0.9679,
+      "per_task_pts": {
+        "2wikimqa": 35.19,
+        "gov_report": 11.27,
+        "hotpotqa": 31.3,
+        "multi_news": 12.69,
+        "narrativeqa": 20.87,
+        "passage_retrieval_en": 3.33,
+        "qasper": 14.93,
+        "samsum": 30.97,
+        "triviaqa": 93.9
+      }
+    },
+    "QCC_512": {
+      "macro_all_pts": 29.46,
+      "ret_all_pct": 97.77,
+      "worst_task_ret_pct": 83.96,
+      "macro_cont_pts": 24.21,
+      "ret_cont_pct": 96.16,
+      "macro_long64_pts": 23.69,
+      "ret_long64_pct": 97.41,
+      "phys_bytes_all_mib": 4.679,
+      "phys_comp_all_x": 57.3,
+      "phys_bytes_cont_mib": 7.138,
+      "phys_comp_cont_x": 37.6,
+      "wall_ratio_vs_full": 1.0666,
+      "per_task_pts": {
+        "2wikimqa": 35.19,
+        "gov_report": 11.71,
+        "hotpotqa": 31.28,
+        "multi_news": 13.47,
+        "narrativeqa": 20.72,
+        "passage_retrieval_en": 3.89,
+        "qasper": 19.1,
+        "samsum": 35.86,
+        "triviaqa": 93.9
+      }
+    },
+    "QCC_256": {
+      "macro_all_pts": 29.04,
+      "ret_all_pct": 96.37,
+      "worst_task_ret_pct": 74.57,
+      "macro_cont_pts": 24.08,
+      "ret_cont_pct": 95.63,
+      "macro_long64_pts": 22.43,
+      "ret_long64_pct": 92.2,
+      "phys_bytes_all_mib": 2.341,
+      "phys_comp_all_x": 114.6,
+      "phys_bytes_cont_mib": 3.571,
+      "phys_comp_cont_x": 75.1,
+      "wall_ratio_vs_full": 1.0771,
+      "per_task_pts": {
+        "2wikimqa": 35.6,
+        "gov_report": 11.3,
+        "hotpotqa": 31.28,
+        "multi_news": 13.34,
+        "narrativeqa": 20.22,
+        "passage_retrieval_en": 4.44,
+        "qasper": 16.55,
+        "samsum": 34.7,
+        "triviaqa": 93.9
+      }
+    },
+    "QCC_128": {
+      "macro_all_pts": 28.5,
+      "ret_all_pct": 94.59,
+      "worst_task_ret_pct": 68.26,
+      "macro_cont_pts": 22.87,
+      "ret_cont_pct": 90.82,
+      "macro_long64_pts": 19.51,
+      "ret_long64_pct": 80.2,
+      "phys_bytes_all_mib": 1.171,
+      "phys_comp_all_x": 229.2,
+      "phys_bytes_cont_mib": 1.786,
+      "phys_comp_cont_x": 150.3,
+      "wall_ratio_vs_full": 1.2966,
+      "per_task_pts": {
+        "2wikimqa": 35.19,
+        "gov_report": 10.9,
+        "hotpotqa": 31.3,
+        "multi_news": 13.22,
+        "narrativeqa": 21.27,
+        "passage_retrieval_en": 3.33,
+        "qasper": 15.15,
+        "samsum": 32.24,
+        "triviaqa": 93.9
+      }
+    },
+    "QCC_64": {
+      "macro_all_pts": 27.84,
+      "ret_all_pct": 92.4,
+      "worst_task_ret_pct": 66.31,
+      "macro_cont_pts": 22.19,
+      "ret_cont_pct": 88.13,
+      "macro_long64_pts": 18.72,
+      "ret_long64_pct": 76.95,
+      "phys_bytes_all_mib": 0.585,
+      "phys_comp_all_x": 458.3,
+      "phys_bytes_cont_mib": 0.893,
+      "phys_comp_cont_x": 300.4,
+      "wall_ratio_vs_full": 1.28,
+      "per_task_pts": {
+        "2wikimqa": 35.19,
+        "gov_report": 10.58,
+        "hotpotqa": 31.3,
+        "multi_news": 11.41,
+        "narrativeqa": 21.61,
+        "passage_retrieval_en": 4.17,
+        "qasper": 14.72,
+        "samsum": 29.01,
+        "triviaqa": 92.58
+      }
+    },
+    "QCC_Adapt_256x": {
+      "macro_all_pts": 27.93,
+      "ret_all_pct": 92.7,
+      "worst_task_ret_pct": 66.88,
+      "macro_cont_pts": 22.24,
+      "ret_cont_pct": 88.32,
+      "macro_long64_pts": 18.82,
+      "ret_long64_pct": 77.36,
+      "phys_bytes_all_mib": 0.771,
+      "phys_comp_all_x": 348.2,
+      "phys_bytes_cont_mib": 1.175,
+      "phys_comp_cont_x": 228.3,
+      "wall_ratio_vs_full": 1.2822,
+      "per_task_pts": {
+        "2wikimqa": 35.19,
+        "gov_report": 10.68,
+        "hotpotqa": 31.3,
+        "multi_news": 11.81,
+        "narrativeqa": 21.01,
+        "passage_retrieval_en": 4.17,
+        "qasper": 14.84,
+        "samsum": 29.8,
+        "triviaqa": 92.58
+      }
+    },
+    "QCC_Adapt_512x": {
+      "macro_all_pts": 27.85,
+      "ret_all_pct": 92.43,
+      "worst_task_ret_pct": 66.8,
+      "macro_cont_pts": 22.21,
+      "ret_cont_pct": 88.19,
+      "macro_long64_pts": 18.75,
+      "ret_long64_pct": 77.07,
+      "phys_bytes_all_mib": 0.628,
+      "phys_comp_all_x": 427.0,
+      "phys_bytes_cont_mib": 0.959,
+      "phys_comp_cont_x": 279.9,
+      "wall_ratio_vs_full": 1.2886,
+      "per_task_pts": {
+        "2wikimqa": 35.19,
+        "gov_report": 10.57,
+        "hotpotqa": 31.3,
+        "multi_news": 11.5,
+        "narrativeqa": 21.51,
+        "passage_retrieval_en": 4.17,
+        "qasper": 14.83,
+        "samsum": 29.01,
+        "triviaqa": 92.58
+      }
+    }
+  },
+  "paired_cis": {
+    "QCC_Adapt_256x_vs_Full_BF16_ALL": {
+      "diff_pts": -2.2,
+      "ci95_lo": -3.198,
+      "ci95_hi": -1.313
+    },
+    "QCC_Adapt_256x_vs_Full_BF16_CONT": {
+      "diff_pts": -2.941,
+      "ci95_lo": -4.621,
+      "ci95_hi": -1.473
+    },
+    "QCC_Adapt_256x_vs_SnapKV_256_ALL": {
+      "diff_pts": 2.55,
+      "ci95_lo": 0.915,
+      "ci95_hi": 4.354
+    },
+    "QCC_Adapt_256x_vs_SnapKV_256_CONT": {
+      "diff_pts": 1.8,
+      "ci95_lo": -0.155,
+      "ci95_hi": 3.728
+    },
+    "QCC_Adapt_256x_vs_Delayed8_128_ALL": {
+      "diff_pts": -0.342,
+      "ci95_lo": -0.875,
+      "ci95_hi": 0.146
+    },
+    "QCC_Adapt_256x_vs_Delayed8_128_CONT": {
+      "diff_pts": -0.336,
+      "ci95_lo": -1.028,
+      "ci95_hi": 0.335
+    },
+    "QCC_128_vs_Delayed8_128_ALL": {
+      "diff_pts": 0.227,
+      "ci95_lo": -0.166,
+      "ci95_hi": 0.649
+    },
+    "QCC_128_vs_Delayed8_128_CONT": {
+      "diff_pts": 0.295,
+      "ci95_lo": -0.369,
+      "ci95_hi": 1.005
+    },
+    "QCC_256_vs_SnapKV_256_ALL": {
+      "diff_pts": 3.657,
+      "ci95_lo": 1.961,
+      "ci95_hi": 5.516
+    },
+    "QCC_256_vs_SnapKV_256_CONT": {
+      "diff_pts": 3.641,
+      "ci95_lo": 2.277,
+      "ci95_hi": 5.023
+    },
+    "QCC_Adapt_512x_vs_Full_BF16_ALL": {
+      "diff_pts": -2.28,
+      "ci95_lo": -3.278,
+      "ci95_hi": -1.405
+    },
+    "QCC_Adapt_512x_vs_Full_BF16_CONT": {
+      "diff_pts": -2.975,
+      "ci95_lo": -4.638,
+      "ci95_hi": -1.573
+    }
+  }
+}

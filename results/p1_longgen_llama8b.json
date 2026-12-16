@@ -1,0 +1,76 @@
+{
+  "model": "Meta-Llama-3.1-8B-Instruct",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "by_output_len": {
+    "short_32": {
+      "max_new_tokens": 32,
+      "n_docs": 3,
+      "full_mean_len": 4.0,
+      "qcc_mean_len": 4.0,
+      "full_evidence_ret_pct": 100.0,
+      "qcc_evidence_ret_pct": 100.0,
+      "full_rep4_pct": 0.0,
+      "qcc_rep4_pct": 0.0,
+      "qcc_premature_eos_rate_pct": 0.0,
+      "full_tpot_ms": 108.21,
+      "qcc_tpot_ms": 108.21,
+      "prompt_kv_comp_x": 1.0
+    },
+    "multihop_128": {
+      "max_new_tokens": 128,
+      "n_docs": 3,
+      "full_mean_len": 128.0,
+      "qcc_mean_len": 128.0,
+      "full_evidence_ret_pct": 100.0,
+      "qcc_evidence_ret_pct": 100.0,
+      "full_rep4_pct": 9.6,
+      "qcc_rep4_pct": 9.6,
+      "qcc_premature_eos_rate_pct": 0.0,
+      "full_tpot_ms": 25.51,
+      "qcc_tpot_ms": 20.56,
+      "prompt_kv_comp_x": 72.0
+    },
+    "summary_512": {
+      "max_new_tokens": 512,
+      "n_docs": 3,
+      "full_mean_len": 512.0,
+      "qcc_mean_len": 512.0,
+      "full_evidence_ret_pct": 0.0,
+      "qcc_evidence_ret_pct": 22.22,
+      "full_rep4_pct": 9.43,
+      "qcc_rep4_pct": 16.24,
+      "qcc_premature_eos_rate_pct": 0.0,
+      "full_tpot_ms": 22.55,
+      "qcc_tpot_ms": 20.93,
+      "prompt_kv_comp_x": 72.3
+    },
+    "longgen_2048": {
+      "max_new_tokens": 2048,
+      "n_docs": 3,
+      "full_mean_len": 905.3,
+      "qcc_mean_len": 923.0,
+      "full_evidence_ret_pct": 16.67,
+      "qcc_evidence_ret_pct": 33.33,
+      "full_rep4_pct": 7.62,
+      "qcc_rep4_pct": 29.37,
+      "qcc_premature_eos_rate_pct": 0.0,
+      "full_tpot_ms": 22.22,
+      "qcc_tpot_ms": 21.42,
+      "prompt_kv_comp_x": 72.5
+    },
+    "reasoning_4096": {
+      "max_new_tokens": 4096,
+      "n_docs": 3,
+      "full_mean_len": 1080.7,
+      "qcc_mean_len": 1949.0,
+      "full_evidence_ret_pct": 16.67,
+      "qcc_evidence_ret_pct": 16.67,
+      "full_rep4_pct": 23.89,
+      "qcc_rep4_pct": 47.2,
+      "qcc_premature_eos_rate_pct": 0.0,
+      "full_tpot_ms": 22.19,
+      "qcc_tpot_ms": 22.69,
+      "prompt_kv_comp_x": 72.6
+    }
+  }
+}

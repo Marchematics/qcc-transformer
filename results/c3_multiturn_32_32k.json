@@ -1,0 +1,61 @@
+{
+  "model": "Qwen2.5-7B-Instruct",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "doc_len": 32768,
+  "n_sessions": 6,
+  "turns_per_session": 32,
+  "total_graded_turns": 192,
+  "full_turn1_acc_pct": 66.67,
+  "mean_ingest_s": 4.208,
+  "max_gpu_kv_mib": 30.54,
+  "by_category": {
+    "cat1_diff_facts_start_end_t1_16_pct": 90.62,
+    "cat2_paraphrase_t17_24_pct": 100.0,
+    "cat3_prev_turn_ref_t25_28_pct": 37.5,
+    "cat4_cross_seg_twofact_t29_32_pct": 83.33
+  },
+  "milestones": {
+    "turn_1": {
+      "turn_acc_pct": 83.33,
+      "cum_acc_pct": 83.33,
+      "cum_qcc_s": 4.474,
+      "cum_full_s": 4.742,
+      "cum_speedup_x": 1.06
+    },
+    "turn_2": {
+      "turn_acc_pct": 100.0,
+      "cum_acc_pct": 91.67,
+      "cum_qcc_s": 4.671,
+      "cum_full_s": 9.484,
+      "cum_speedup_x": 2.03
+    },
+    "turn_4": {
+      "turn_acc_pct": 100.0,
+      "cum_acc_pct": 87.5,
+      "cum_qcc_s": 5.062,
+      "cum_full_s": 18.968,
+      "cum_speedup_x": 3.75
+    },
+    "turn_8": {
+      "turn_acc_pct": 83.33,
+      "cum_acc_pct": 89.58,
+      "cum_qcc_s": 5.842,
+      "cum_full_s": 37.936,
+      "cum_speedup_x": 6.49
+    },
+    "turn_16": {
+      "turn_acc_pct": 83.33,
+      "cum_acc_pct": 90.62,
+      "cum_qcc_s": 7.394,
+      "cum_full_s": 75.872,
+      "cum_speedup_x": 10.26
+    },
+    "turn_32": {
+      "turn_acc_pct": 83.33,
+      "cum_acc_pct": 85.42,
+      "cum_qcc_s": 15.105,
+      "cum_full_s": 151.744,
+      "cum_speedup_x": 10.05
+    }
+  }
+}

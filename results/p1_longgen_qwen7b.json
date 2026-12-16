@@ -1,0 +1,76 @@
+{
+  "model": "Qwen2.5-7B-Instruct",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "by_output_len": {
+    "short_32": {
+      "max_new_tokens": 32,
+      "n_docs": 3,
+      "full_mean_len": 7.0,
+      "qcc_mean_len": 7.0,
+      "full_evidence_ret_pct": 100.0,
+      "qcc_evidence_ret_pct": 100.0,
+      "full_rep4_pct": 0.0,
+      "qcc_rep4_pct": 0.0,
+      "qcc_premature_eos_rate_pct": 0.0,
+      "full_tpot_ms": 70.7,
+      "qcc_tpot_ms": 70.7,
+      "prompt_kv_comp_x": 1.0
+    },
+    "multihop_128": {
+      "max_new_tokens": 128,
+      "n_docs": 3,
+      "full_mean_len": 128.0,
+      "qcc_mean_len": 128.0,
+      "full_evidence_ret_pct": 100.0,
+      "qcc_evidence_ret_pct": 100.0,
+      "full_rep4_pct": 15.47,
+      "qcc_rep4_pct": 2.93,
+      "qcc_premature_eos_rate_pct": 0.0,
+      "full_tpot_ms": 23.05,
+      "qcc_tpot_ms": 18.85,
+      "prompt_kv_comp_x": 72.0
+    },
+    "summary_512": {
+      "max_new_tokens": 512,
+      "n_docs": 3,
+      "full_mean_len": 512.0,
+      "qcc_mean_len": 512.0,
+      "full_evidence_ret_pct": 0.0,
+      "qcc_evidence_ret_pct": 16.67,
+      "full_rep4_pct": 2.56,
+      "qcc_rep4_pct": 11.72,
+      "qcc_premature_eos_rate_pct": 0.0,
+      "full_tpot_ms": 19.97,
+      "qcc_tpot_ms": 19.15,
+      "prompt_kv_comp_x": 72.3
+    },
+    "longgen_2048": {
+      "max_new_tokens": 2048,
+      "n_docs": 3,
+      "full_mean_len": 1026.3,
+      "qcc_mean_len": 939.0,
+      "full_evidence_ret_pct": 50.0,
+      "qcc_evidence_ret_pct": 50.0,
+      "full_rep4_pct": 15.32,
+      "qcc_rep4_pct": 14.05,
+      "qcc_premature_eos_rate_pct": 0.0,
+      "full_tpot_ms": 19.53,
+      "qcc_tpot_ms": 19.54,
+      "prompt_kv_comp_x": 72.6
+    },
+    "reasoning_4096": {
+      "max_new_tokens": 4096,
+      "n_docs": 3,
+      "full_mean_len": 1167.7,
+      "qcc_mean_len": 891.0,
+      "full_evidence_ret_pct": 33.33,
+      "qcc_evidence_ret_pct": 16.67,
+      "full_rep4_pct": 19.53,
+      "qcc_rep4_pct": 33.25,
+      "qcc_premature_eos_rate_pct": 0.0,
+      "full_tpot_ms": 19.48,
+      "qcc_tpot_ms": 19.53,
+      "prompt_kv_comp_x": 72.6
+    }
+  }
+}

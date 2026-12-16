@@ -1,9 +1,19 @@
-# Contributing
+# Contributing to QCC
 
-This repository currently serves as the public QCC-Transformer showcase.
-Project descriptions, measurement tables and recorded result evidence remain public;
-implementation and runnable experiment code are temporarily withheld pending publication.
+Open a pull request against main. Include a focused regression test for changes
+to cache layout, eviction or position handling. For GPU changes, report the GPU,
+driver, Torch and Transformers versions, tensor shapes and precision.
 
-For questions about the displayed measurements, open an issue and identify the
-report section or artifact concerned. Please do not post private implementation
-code, kernels, checkpoints or reproduction scripts in public issues or pull requests.
+Run the packaging checks from the repository root:
+
+```sh
+python tools/check_release.py
+ruff check --select E9,F821,F822 qcc_transformer benchmarks tests tools
+python -m build --wheel
+```
+
+On a development worker with Torch installed, install `pip install -e '.[hf,dev]'`
+and run `python -m pytest tests`. Keep model weights, datasets, raw prompts and
+machine paths outside the repository. Submit aggregate results with a command,
+baseline, workload, sample count, memory accounting and timing boundaries.
+Label simulation and estimates separately from wall-clock measurements.
