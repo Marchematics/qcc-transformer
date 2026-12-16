@@ -107,6 +107,8 @@ answer may finish before QCC needs to keep any prompt pages.
 
 ![A generated part number leads QCC to replace an old ticket with the matching order](docs/assets/recall.svg)
 
+[Editable PowerPoint figure](docs/assets/recall.pptx)
+
 The [two-hop search](benchmarks/qcc_o1_unified_engine.py) recovered **9/12**
 reverse-order links at 2M tokens, where the second record occurs earlier
 in the document than the first.
